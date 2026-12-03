@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memo Charm | ออกแบบสร้อยข้อมือชาร์มรูปถ่าย</title>
+<meta name="description" content="ออกแบบสร้อยข้อมือชาร์มรูปถ่ายของคุณเองกับ Memo Charm">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{
+  /* ====== ธีมสี (แก้สีเขียวนีออนตรงนี้) ====== */
+  --neon:#72f04c;
+  --neon-d:#2f6b1f;
+  --bg:#050505; --panel:#0d0d0d; --panel2:#151515; --ink:#ffffff; --muted:#b3b3b3; --line:#2b2b2b;
+  --slot:110px; --aspect:1.6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif;line-height:1.55;background:var(--bg)}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{background:#000;border-bottom:3px solid var(--neon);padding:12px 0 14px}
+@media(min-width:700px){header.top{position:sticky;top:0;z-index:20}}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-badge{width:50px;height:50px;border-radius:13px;background:var(--neon);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:10px;letter-spacing:-.3px;color:#000;white-space:nowrap}
+.logo-text{font-family:Anton,Impact,sans-serif;font-size:36px;letter-spacing:.5px;color:#fff;line-height:1}
+.logo-text b{color:var(--neon);font-weight:400}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:16px;padding:9px 22px;border-radius:999px;border:2.5px solid #333;background:#0a0a0a;color:#fff;box-shadow:3px 4px 0 #1a1a1a}
+nav a.on{background:var(--neon);border-color:var(--neon);color:#000}
+.hero{padding:34px 0 8px}
+.hero h1{margin:0;font-size:clamp(46px,12vw,86px);line-height:1.08;font-weight:600;color:#fff}
+.hero mark{background:var(--neon);color:#000;padding:0 12px;display:inline-block;transform:rotate(-1.5deg);font-weight:700}
+.hero p{margin:14px 0 0;color:var(--muted);font-size:18px;max-width:640px}
+section{padding:22px 0;scroll-margin-top:90px}
+h2{font-size:clamp(30px,7vw,44px);margin:0 0 6px;color:#fff;font-weight:600;line-height:1.15}
+h2 em{font-style:normal;color:var(--neon)}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.card{background:var(--panel);border:2.5px solid var(--line);border-radius:30px;padding:20px}
+@media(max-width:600px){.card{padding:16px;border-radius:24px}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:2.5px solid var(--neon);border-radius:999px;padding:11px 22px;font-size:16px;cursor:pointer;background:var(--neon);color:#000;font-weight:700;text-decoration:none;display:inline-block;box-shadow:4px 5px 0 var(--neon-d)}
+.btn:active{transform:translate(2px,3px);box-shadow:2px 2px 0 var(--neon-d)}
+.btn,.tab,nav a{white-space:nowrap}
+.btn.big{padding:16px 30px;font-size:20px}
+.btn.dark{background:#0a0a0a;color:#fff;border-color:#333;box-shadow:3px 4px 0 #1a1a1a}
+.btn.dark:active{box-shadow:1px 2px 0 #1a1a1a}
+.btn.dark.on{border-color:var(--neon);color:var(--neon)}
+.btn.ghost{background:#0a0a0a;color:var(--neon);border-color:var(--neon);box-shadow:3px 4px 0 var(--neon-d)}
+.btn.line{background:#06c755;border-color:#06c755;color:#fff;box-shadow:4px 5px 0 #05672b}
+.btn.tiktok{background:#000;border-color:#fff;color:#fff;box-shadow:-2px -2px 0 #25f4ee,2px 2px 0 #fe2c55}
+.btn.sm{padding:6px 14px;font-size:14px;box-shadow:2px 3px 0 var(--neon-d)}
+.btn.dark.sm{box-shadow:2px 3px 0 #1a1a1a}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.counter{display:inline-flex;align-items:stretch;background:#0a0a0a;border:2.5px solid #333;border-radius:18px;overflow:hidden}
+.counter button{width:58px;border:0;background:#111;color:#fff;font-size:26px;cursor:pointer;font-weight:700}
+.counter button:disabled{opacity:.3}
+.counter b{min-width:72px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:36px;font-weight:400;color:#fff;padding:2px 6px;background:#050505}
+.lbl{font-weight:700;letter-spacing:.5px}
+.strand-scroll{overflow-x:auto;padding:22px 14px;margin-top:14px;border-radius:26px;background:#080808;border:2.5px dashed rgba(114,240,76,.35);-webkit-overflow-scrolling:touch}
+.strand{display:flex;gap:calc(var(--slot) * .012);width:max-content}
+.slot{position:relative;width:var(--slot);aspect-ratio:10/9;flex:none;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:6px}
+.slot canvas{width:100%;height:100%;display:block;pointer-events:none}
+.slot.sel{outline:3px solid var(--neon);outline-offset:2px}
+.slot.over{outline:3px solid #fff;outline-offset:2px}
+.slot .num{position:absolute;left:calc(var(--slot)*.04);bottom:calc(var(--slot)*.025);background:var(--neon);color:#000;border-radius:999px;font-weight:700;font-size:calc(var(--slot)*.1);min-width:calc(var(--slot)*.15);height:calc(var(--slot)*.15);line-height:calc(var(--slot)*.15);text-align:center;padding:0 3px}
+.slot .lock{position:absolute;left:calc(var(--slot)*.04);top:calc(var(--slot)*.02);font-size:calc(var(--slot)*.13);line-height:1;filter:drop-shadow(0 1px 2px #000)}
+.slot .handle{position:absolute;right:calc(var(--slot)*.03);top:calc(var(--slot)*.02);width:calc(var(--slot)*.27);height:calc(var(--slot)*.17);border-radius:calc(var(--slot)*.05);border:calc(var(--slot)*.015) solid #000;background:var(--neon);color:#000;font-weight:700;font-size:calc(var(--slot)*.12);line-height:1;display:grid;place-items:center;padding:0;cursor:grab;touch-action:none}
+.strand.tiny .num,.strand.tiny .handle,.strand.tiny .lock{display:none}
+.drag-ghost{position:fixed;transform:translate(-50%,-50%);width:96px;height:auto;pointer-events:none;z-index:99;opacity:.92;border-radius:6px;box-shadow:0 0 0 3px var(--neon),0 8px 24px rgba(0,0,0,.7)}
+.zoomrow{display:flex;gap:10px;align-items:center;margin-top:14px}
+.zoomrow input[type=range]{flex:1;min-width:40px}
+.zoomrow .btn{padding:11px 16px}
+.sqbtn{width:46px;height:50px;border-radius:14px;border:2.5px solid #333;background:#0a0a0a;color:#fff;font-size:24px;font-weight:700;cursor:pointer;flex:none}
+input[type=range]{accent-color:var(--neon);height:28px}
+#bar{margin-top:12px;min-height:40px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+.note{margin-top:16px;padding:12px 16px;border-radius:16px;background:rgba(114,240,76,.07);border:1.5px solid rgba(114,240,76,.5);color:#d8ffcc;font-size:15px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px}
+.tab{flex:none;padding:9px 24px;border-radius:999px;border:2.5px solid #333;background:#0a0a0a;color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:3px 4px 0 #1a1a1a}
+.tab.on{background:var(--neon);border-color:var(--neon);color:#000}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.tpl{background:#0a0a0a;border:2.5px solid var(--line);border-radius:18px;padding:8px;cursor:pointer;text-align:center;font-size:13px;color:#fff}
+.tpl:hover{border-color:var(--neon)}
+.tpl canvas.tlink{width:100%;aspect-ratio:10/9;height:auto;display:block;margin-bottom:5px}
+.tpl img{width:100%;aspect-ratio:var(--aspect);object-fit:cover;border-radius:10px;display:block;margin-bottom:5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.step{background:var(--panel);border:2.5px solid var(--line);border-radius:22px;padding:16px}
+.step i{font-style:normal;display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--neon);color:#000;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:18px;color:#fff}
+.step p{margin:0;color:var(--muted);font-size:15px}
+ul.tips{margin:0;padding-left:20px;color:#d6d6d6}
+ul.tips li{margin:4px 0}
+.contact{text-align:center}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 90px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:14px;z-index:70}
+.modal.open{display:flex}
+.box{background:var(--panel);border:2.5px solid var(--neon);border-radius:26px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.box.wide{max-width:900px}
+.box h3{margin:0 0 8px;font-size:22px;color:#fff}
+#cropCanvas{width:380px;max-width:100%;height:auto;touch-action:none;border-radius:10px;background:#000;display:block;margin:10px auto;cursor:grab;border:2px solid #c9ccd6}
+.hscroll{overflow-x:auto;border:2px solid var(--line);border-radius:14px;margin:10px 0;background:#000;-webkit-overflow-scrolling:touch}
+.hscroll img{display:block;height:190px;width:auto;max-width:none}
+.hscroll.fit img{height:auto;width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;border:2px solid var(--neon);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.warn{background:rgba(114,240,76,.08);border-left:5px solid var(--neon);padding:12px 14px;border-radius:12px;margin:10px 0;font-size:15px;color:#e6ffdc}
+/* 3D */
+#d3Wrap{position:relative}
+#d3Wrap.full{position:fixed;inset:0;z-index:60;background:#030303;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+#d3Stage{position:relative;width:100%;height:min(64vh,540px);min-height:320px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 42%,#1b2318,#060606 70%,#020202);border:2px solid #1f1f1f}
+#d3Wrap.full #d3Stage{flex:1;height:auto}
+#d3Stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#d3Msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
+#d3Labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.d3lab{position:absolute;left:0;top:0;min-width:20px;height:20px;line-height:17px;text-align:center;border-radius:999px;background:rgba(0,0,0,.72);border:1.5px solid rgba(114,240,76,.8);color:#fff;font-size:11px;font-weight:700;padding:0 5px;transition:opacity .15s}
+.d3lab.sel{background:var(--neon);color:#000}
+.d3hint{position:absolute;left:12px;top:10px;font-size:12px;color:#cfcfcf;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px;pointer-events:none}
+.d3bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.d3bar .btn{padding:8px 14px;font-size:14px}
+.d3sel{margin-top:10px;padding:10px 12px;border-radius:16px;background:#080808;border:1.5px solid #262626;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted);min-height:54px}
+.d3sel b{color:var(--neon)}
+/* AI */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.mode{text-align:left;border:2px solid #333;background:#0a0a0a;color:#fff;border-radius:18px;padding:12px 14px;cursor:pointer;font:inherit}
+.mode b{display:block;font-size:16px}
+.mode small{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.mode.on{border-color:var(--neon);background:rgba(114,240,76,.09)}
+.mode:disabled{opacity:.5;cursor:wait}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--neon);flex:none;margin-top:2px}
+.ai-prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.ai-it{background:#080808;border:1.5px solid #222;border-radius:12px;padding:6px;text-align:center;font-size:11.5px;line-height:1.35;color:#ddd}
+.ai-it canvas{width:100%;height:auto;display:block}
+.ai-it .pal{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:5px 0 3px}
+.ai-it .pal i{display:block;height:100%}
+.ai-it em{font-style:normal;color:var(--neon);font-weight:700}
+.ai-group{grid-column:1/-1;font-weight:700;color:var(--neon);font-size:14px;margin-top:4px}
+#aiStatus{min-height:22px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--neon);border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* admin */
+.adm-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.adm-item img{width:84px;aspect-ratio:var(--aspect);object-fit:cover;border-radius:8px}
+.adm-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.adm-qi{background:#080808;border:1.5px solid #262626;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.adm-qi canvas{width:100%;height:auto;border-radius:8px;background:#000;cursor:pointer}
+.adm-qi input{width:100%;padding:6px 8px;border:2px solid var(--line);border-radius:10px;font-size:14px;background:#050505;color:#fff}
+.adm-item input[type=text],#admName,#admCat,#admPass{flex:1;min-width:110px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;font-size:14px;background:#080808;color:#fff}
+#admFile,#admImport{color:var(--muted)}
+/* ชาร์มอื่นๆ / ชาร์มห้อย */
+.slot .pend{position:absolute;height:auto;pointer-events:none;z-index:1;max-width:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.tpl canvas.titem{width:100%;height:auto;display:block;margin-bottom:5px}
+.tpl .price,.adm-badge{display:inline-block;background:var(--neon);color:#000;border-radius:999px;padding:0 8px;font-weight:700;font-size:12px;margin-left:4px}
+.adm-badge{background:#222;color:#ddd;margin:0}
+.adm-item canvas{width:84px;height:auto;border-radius:8px;background:#080808}
+.adm-item input.price-in,.adm-qi input.price-in{max-width:90px;flex:0 0 90px}
+.ed-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.ed-grid{grid-template-columns:1fr}}
+#edCanvas{width:100%;height:auto;display:block;touch-action:none;border-radius:10px;cursor:crosshair;background:repeating-conic-gradient(#2a2a2a 0 25%,#1a1a1a 0 50%) 0 0/16px 16px}
+#edPrev{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;border-radius:14px;background:#080808;border:1.5px solid #262626}
+.ed-sec{margin-top:10px;font-size:15px}
+.ed-sec select{padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:#080808;color:#fff;font-size:14px}
+.kinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.kinds .tab{padding:8px 16px;font-size:15px}
+@media(max-width:600px){:root{--slot:110px} .logo-text{font-size:32px} nav a{padding:8px 16px;font-size:15px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap head">
+    <a class="logo" href="#top" id="top">
+      <span class="logo-badge">Memo charm</span>
+      <span class="logo-text">MEMO <b>CHARM</b></span>
+    </a>
+    <nav>
+      <a href="#design" class="on">ออกแบบ</a>
+      <a href="#view3d">ดู 3D</a>
+      <a href="#tpl">เทมเพลตร้าน</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1>ออกแบบ<br>สร้อย<mark>ของคุณ</mark></h1>
+  <p>ใส่รูปเอง จัดเรียงเอง หมุนดูสร้อยแบบ 3D ได้ทุกมุมก่อนสั่งจริง แล้วเซฟเป็นรูปเดียวส่งให้ร้านได้เลย</p>
+</div>
+
+<section id="design">
+  <div class="card">
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn big" id="uploadBtn">⬆️ อัปโหลดรูปทั้งหมด</button>
+      <input type="file" id="fileMulti" accept="image/*" multiple hidden>
+      <input type="file" id="fileOne" accept="image/*" hidden>
+    </div>
+    <div class="row">
+      <span class="lbl">จำนวนชาร์ม</span>
+      <div class="counter"><button id="minus" aria-label="ลด">−</button><b id="cnt">15</b><button id="plus" aria-label="เพิ่ม">+</button></div>
+      <span class="sub" style="margin:0">≈ รอบข้อมือ <b id="wristCm" style="color:#fff">15</b> ซม. (ชาร์ม 1 ชิ้น กว้าง 1.0 × สูง 0.9 ซม.)</span>
+    </div>
+    <p class="sub" style="margin-top:12px">เลือกรูปได้หลายรูปในครั้งเดียว ระบบจะเติมใส่ช่องว่างให้ตามลำดับ (สูงสุด 23 ช่อง) ช่องที่ไม่ใส่รูปจะเป็นชาร์มเหล็กเงาเปล่า • ใส่แล้ว <b id="filled" style="color:var(--neon)">0</b> ช่อง <span id="extraSum"></span></p>
+
+    <div class="strand-scroll" id="scroller"><div class="strand" id="strand"></div></div>
+
+    <div class="zoomrow">
+      <button class="sqbtn" id="zOut" aria-label="ซูมออก">−</button>
+      <input type="range" id="zoomR" min="18" max="240" step="1" value="110">
+      <button class="sqbtn" id="zIn" aria-label="ซูมเข้า">+</button>
+      <button class="btn dark" id="fitAll">ดูทั้งเส้น</button>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn dark" id="centerBtn">กึ่งกลาง</button></div>
+
+    <div id="bar"></div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="aiBtn">✨ AI ช่วยจัดเรียง</button>
+      <button class="btn dark" id="undoAi" hidden>↩ ย้อนกลับ</button>
+      <a class="btn ghost" href="#view3d">🌀 ดูแบบ 3D</a>
+      <button class="btn dark" id="previewBtn">👀 ดูภาพที่จะบันทึก</button>
+      <button class="btn" id="saveBtn">💾 บันทึกภาพจัดเรียง</button>
+    </div>
+    <div class="note">⚠️ การบันทึกภาพ <b>ไม่ได้ส่งให้ร้านอัตโนมัติ</b> หลังบันทึกแล้ว กรุณาส่งในแชท LINE ของร้านทั้ง <b>ภาพจัดเรียง</b> และ <b>ภาพต้นฉบับทุกภาพ</b> (ส่งทีละภาพ)</div>
+  </div>
+</section>
+
+<section id="view3d">
+  <div class="card">
+    <h2>สร้อยของคุณ<em>แบบ 3D</em></h2>
+    <p class="sub">ลากเพื่อหมุนดูได้ทุกมุม • ซูมด้วยล้อเมาส์หรือ 2 นิ้ว • แตะชาร์มเพื่อเลือก แล้วเลื่อน/สลับตำแหน่งได้ทันที (ภาพด้านบนจะเปลี่ยนตาม)</p>
+    <div id="d3Wrap">
+      <div id="d3Stage">
+        <div id="d3Labels"></div>
+        <div class="d3hint" id="d3Hint">ลากเพื่อหมุน • แตะชาร์มเพื่อเลือก</div>
+        <div id="d3Msg">เลื่อนลงมาเพื่อโหลด 3D…</div>
+      </div>
+      <div class="d3bar">
+        <button class="btn dark sm" data-view="front">ด้านหน้า</button>
+        <button class="btn dark sm" data-view="angle">มุมเอียง</button>
+        <button class="btn dark sm" data-view="top">มุมบน</button>
+        <button class="btn dark sm" data-view="side">ด้านข้าง</button>
+        <button class="btn dark sm" data-view="inside">ด้านใน</button>
+        <button class="btn dark sm" id="d3Wrist">🖐 ใส่บนข้อมือ</button>
+        <button class="btn dark sm on" id="d3Num">🔢 เลขช่อง</button>
+        <button class="btn dark sm" id="d3Spin">▶ หมุนอัตโนมัติ</button>
+        <button class="btn dark sm" id="d3Full">⛶ เต็มจอ</button>
+      </div>
+      <div class="d3sel" id="d3Sel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tpl">
+  <div class="card">
+    <h2>เทมเพลต<em>ร้าน</em></h2>
+    <p class="sub">แตะเพื่อใส่ในช่องที่เลือก (ถ้ายังไม่เลือกช่อง จะใส่ช่องว่างช่องถัดไป) • <b>ตัวห้อย:</b> แตะเลือกช่องชาร์มก่อน แล้วกดตัวห้อย จะแขวนใต้ชาร์มนั้น (แบบมีโซ่แขวนใต้ 2 ช่องติดกัน)</p>
+    <div class="tabs" id="tplTabs"></div>
+    <div class="tpl-grid" id="tplGrid"></div>
+    <div class="row" style="margin-top:16px"><button class="btn dark" id="clearAll">🗑 ล้างทุกช่อง</button></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>ขั้นตอน<em>การสั่งทำ</em></h2>
+  <p class="sub">ทำตามนี้ 4 ขั้นตอนง่าย ๆ</p>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>เลือกจำนวนช่อง</h3><p>กด + / − เพื่อเลือกจำนวนชาร์ม (สูงสุด 23 ช่อง)</p></div>
+    <div class="step"><i>2</i><h3>อัปโหลดรูป</h3><p>เลือกรูปหลายรูปพร้อมกัน หรือลากไฟล์มาวางที่ช่องได้เลย</p></div>
+    <div class="step"><i>3</i><h3>จัดเรียงและดู 3D</h3><p>ให้ AI จัดตามโทนสีหรือเนื้อหารูป ล็อก 📌 รูปที่อยากให้อยู่ที่เดิม แล้วหมุนดูสร้อย 3D ได้ทุกมุม</p></div>
+    <div class="step"><i>4</i><h3>บันทึกและส่งให้ร้าน</h3><p>บันทึกภาพจัดเรียง แล้วส่ง <b>ภาพจัดเรียง + ภาพต้นฉบับทุกภาพ</b> ทาง LINE</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>คำแนะนำ<em>เรื่องรูปภาพ</em></h2>
+    <ul class="tips">
+      <li>รูปที่มืดมากอาจเห็นไม่ชัดเมื่อพิมพ์ ทางร้านอาจปรับให้สว่างขึ้นเล็กน้อย</li>
+      <li>รูปที่พื้นหลังขาวมากอาจกลืนไปกับกาวที่ใช้ติดชาร์ม</li>
+      <li>หน้าชาร์มเป็นแนวนอน ควรให้ตัวแบบอยู่กลางภาพ ใช้ “ปรับ/ครอป” หรือให้ AI จัดกรอบใบหน้าให้อัตโนมัติ</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>สั่งซื้อกับ <em>Memo Charm</em></h2>
+  <p class="sub">บันทึกภาพแล้ว ส่งให้ร้านทาง LINE ได้เลย</p>
+  <div class="row" style="justify-content:center">
+    <a class="btn line" data-line target="_blank" rel="noopener">สั่งซื้อทาง LINE</a>
+    <a class="btn tiktok" data-tiktok target="_blank" rel="noopener">TikTok</a>
+  </div>
+</section>
+
+<!-- ADMIN (เปิดด้วย #admin) -->
+<section id="admin" hidden>
+  <div class="card">
+    <h2>🔒 หลังบ้าน: จัดการเทมเพลต</h2>
+    <div id="admLock">
+      <p class="sub">ใส่รหัสผ่านเพื่อเข้าจัดการเทมเพลต</p>
+      <div class="row"><input type="password" id="admPass" placeholder="รหัสผ่าน"><button class="btn" id="admLogin">เข้าสู่ระบบ</button></div>
+    </div>
+    <div id="admMain" hidden>
+      <p class="sub">1) ใส่หมวดหมู่ แล้วเลือกรูป <b>ได้ทีละหลายรูปพร้อมกัน</b> ตั้งชื่อ/ครอปแต่ละรูปได้ แล้วกด “+ เพิ่มทั้งหมด” &nbsp;2) กด <b style="color:var(--neon)">💾 บันทึกเทมเพลต</b> จะได้ไฟล์ templates.json &nbsp;3) นำไฟล์ไปไว้โฟลเดอร์เดียวกับ index.html แล้วอัปขึ้น Netlify ใหม่ ลูกค้าจึงจะเห็น • หมวดหมู่จะกลายเป็นแท็บให้ลูกค้ากดเลือก</p>
+      <div class="kinds" id="admKinds">
+        <button class="tab on" type="button" data-k="photo">🖼 เทมเพลตรูป</button>
+        <button class="tab" type="button" data-k="charm">⭐ ชาร์มอื่นๆ</button>
+        <button class="tab" type="button" data-k="dangle">🎀 ตัวห้อย</button>
+      </div>
+      <p class="sub" id="admKindHelp" style="margin:0 0 10px"></p>
+      <div class="row">
+        <input type="text" id="admCat" placeholder="หมวดหมู่ของรูปชุดนี้ (เช่น คู่รัก)" list="catList">
+        <datalist id="catList"></datalist>
+        <button class="btn" id="admPick">🖼 เลือกรูป (หลายรูปได้)</button>
+        <input type="file" id="admFile" accept="image/*" multiple hidden>
+      </div>
+      <div id="admQueueBox" hidden>
+        <p class="sub" style="margin:12px 0 6px">รูปที่เลือก <b id="admQN" style="color:var(--neon)">0</b> รูป • ตั้งชื่อที่จะโชว์ให้ลูกค้า (เว้นว่างได้) • กด ✂️ เพื่อครอป/หมุน</p>
+        <div class="adm-q" id="admQueue"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="admAdd">+ เพิ่มทั้งหมด</button>
+          <button class="btn dark sm" id="admPickMore">+ เลือกรูปเพิ่ม</button>
+          <button class="btn dark sm" id="admQClear">ล้างรายการ</button>
+        </div>
+      </div>
+      <div class="warn" id="admRestore" hidden></div>
+      <div class="note" style="margin-top:16px">
+        <div class="row" style="justify-content:space-between">
+          <span>มีเทมเพลตทั้งหมด <b id="admCount" style="color:var(--neon)">0</b> อัน <span id="admDirty" style="color:#ffd24d"></span></span>
+          <button class="btn big" id="admDownload">💾 บันทึกเทมเพลต</button>
+        </div>
+        <div id="admSaveHelp" style="font-size:13px;margin-top:8px;color:#cfe9c4"></div>
+        <div id="admPubStatus" style="font-size:14px;margin-top:6px"></div>
+      </div>
+      <!-- เชื่อม GitHub: เว็บบน GitHub Pages บันทึกได้ไม่จำกัด -->
+      <div class="card" id="ghCard" style="margin-top:14px;padding:14px;border-radius:20px">
+        <b>🐙 เชื่อมกับ GitHub</b> <span id="ghState" class="sub" style="margin:0"></span>
+        <div id="ghSetup" style="margin-top:8px">
+          <p class="sub" style="margin:0 0 8px">ทำครั้งเดียว แล้วปุ่ม 💾 จะบันทึกเทมเพลตขึ้นเว็บได้ <b style="color:var(--neon)">ไม่จำกัดจำนวนครั้ง ฟรี</b></p>
+          <div class="row"><input type="text" id="ghRepo" placeholder="ชื่อผู้ใช้/ชื่อโปรเจกต์ เช่น memocharm/memocharm" autocomplete="off" autocapitalize="off" style="flex:1;min-width:180px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-size:14px;background:#080808;color:#fff"></div>
+          <div class="row" style="margin-top:8px"><input type="password" id="ghToken" placeholder="วางรหัส GitHub (github_pat_…) ตรงนี้" autocomplete="off" style="flex:1;min-width:180px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-size:14px;background:#080808;color:#fff"><button class="btn" id="ghConnect">เชื่อมต่อ</button></div>
+        </div>
+        <div id="ghDone" style="margin-top:8px" hidden>
+          <div style="padding:10px 12px;border-radius:14px;background:#080808;border:1.5px solid #262626;margin-bottom:10px">
+            <b>📤 อัปเดตตัวเว็บ</b>
+            <p class="sub" style="margin:4px 0 8px;font-size:14px">ได้ไฟล์ index.html ตัวใหม่มา? อัปตรงนี้ — <b style="color:var(--neon)">เทมเพลตไม่หาย</b></p>
+            <button class="btn sm" id="ghSitePick">เลือกไฟล์ index.html ใหม่</button>
+            <input type="file" id="ghSiteFile" accept=".html,text/html" hidden>
+            <div id="ghSiteStatus" style="font-size:14px;margin-top:6px"></div>
+          </div>
+          <button class="btn dark sm" id="ghDisconnect">ยกเลิกการเชื่อม</button> <button class="btn dark sm" id="ghDl">⬇ ดาวน์โหลด templates.json สำรอง</button>
+        </div>
+      </div>
+      <!-- เชื่อม Netlify: บันทึกขึ้นเว็บได้ทันทีจากมือถือ -->
+      <div class="card" id="nfCard" style="margin-top:14px;padding:14px;border-radius:20px">
+        <b>🔗 เชื่อมกับ Netlify</b> <span id="nfState" class="sub" style="margin:0"></span>
+        <div id="nfSetup" style="margin-top:8px">
+          <p class="sub" style="margin:0 0 8px">ทำครั้งเดียว แล้วปุ่ม 💾 จะอัปเทมเพลตขึ้นเว็บให้ทันที ไม่ต้องดาวน์โหลดไฟล์/ใช้คอม</p>
+          <ol class="sub" style="margin:0 0 10px;padding-left:20px;font-size:14px">
+            <li>เปิด <b>app.netlify.com</b> → กดรูปโปรไฟล์ (มุมบน) → <b>User settings</b></li>
+            <li>เลือก <b>Applications</b> → หัวข้อ Personal access tokens → <b>New access token</b></li>
+            <li>ตั้งชื่ออะไรก็ได้ (เช่น memo-admin) • Expiration เลือก <b>No expiration</b> → <b>Generate token</b></li>
+            <li>กด <b>คัดลอก</b> รหัสที่ได้ แล้วมาวางในช่องด้านล่าง (รหัสจะแสดงครั้งเดียว ห้ามส่งให้ใคร)</li>
+          </ol>
+          <div class="row"><input type="password" id="nfToken" placeholder="วางรหัส (access token) ตรงนี้" autocomplete="off" style="flex:1;min-width:180px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-size:14px;background:#080808;color:#fff"><button class="btn" id="nfConnect">เชื่อมต่อ</button></div>
+        </div>
+        <div id="nfDone" style="margin-top:8px" hidden>
+          <div style="padding:10px 12px;border-radius:14px;background:#080808;border:1.5px solid #262626;margin-bottom:10px">
+            <b>📤 อัปเดตตัวเว็บ</b>
+            <p class="sub" style="margin:4px 0 8px;font-size:14px">ได้ไฟล์ index.html ตัวใหม่มา? อัปตรงนี้แทนการลากโฟลเดอร์ใน Netlify — <b style="color:var(--neon)">เทมเพลตจะไม่หาย</b></p>
+            <button class="btn sm" id="nfSitePick">เลือกไฟล์ index.html ใหม่</button>
+            <input type="file" id="nfSiteFile" accept=".html,text/html" hidden>
+            <div id="nfSiteStatus" style="font-size:14px;margin-top:6px"></div>
+          </div>
+          <button class="btn dark sm" id="nfDisconnect">ยกเลิกการเชื่อม</button> <button class="btn dark sm" id="nfDl">⬇ ดาวน์โหลด templates.json สำรอง</button>
+        </div>
+      </div>
+      <div id="admList" style="margin:12px 0"></div>
+      <div class="row">
+        <button class="btn dark" id="admImportBtn">นำเข้า templates.json เดิม</button>
+        <input type="file" id="admImport" accept=".json,application/json" hidden>
+        <span class="sub" id="admSize" style="margin:0"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© Memo Charm. All rights reserved.</footer>
+
+<!-- Crop modal -->
+<div class="modal" id="cropModal">
+  <div class="box">
+    <h3 id="cropTitle">ปรับ/ครอปรูป</h3>
+    <p class="sub">ลากเพื่อเลื่อนรูป • เลื่อนแถบเพื่อซูม • กด ↻ เพื่อหมุนรูป • กรอบนี้คือส่วนที่จะอยู่บนหน้าชาร์ม</p>
+    <canvas id="cropCanvas"></canvas>
+    <div class="row" style="justify-content:center">🔍 <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" style="width:200px"></div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn dark" id="cropRot">↻ หมุน 90°</button>
+      <button class="btn dark" id="cropReset">รีเซ็ต</button>
+      <button class="btn" id="cropDone">เสร็จ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Item editor (ชาร์มอื่นๆ / ชาร์มห้อย) -->
+<div class="modal" id="itemModal">
+  <div class="box wide">
+    <h3 id="edTitle">แก้ไขชาร์ม</h3>
+    <p class="sub" id="edHelp" style="margin:0 0 8px"></p>
+    <div class="ed-grid">
+      <div>
+        <canvas id="edCanvas"></canvas>
+        <div class="row" style="justify-content:center;margin-top:8px">
+          <button class="btn dark sm" id="edAll">เลือกทั้งรูป</button>
+          <button class="btn dark sm" id="edRot">↻ หมุน 90°</button>
+        </div>
+      </div>
+      <div>
+        <canvas id="edPrev" width="340" height="340"></canvas>
+        <label class="chk"><input type="checkbox" id="edBg"> <span><b>ลบพื้นหลัง</b> (พื้นขาว/สีเรียบ)</span></label>
+        <div class="zoomrow" id="edTolRow" style="margin-top:6px"><span class="sub" style="margin:0">ลบน้อย</span><input type="range" id="edTol" min="4" max="140" value="40"><span class="sub" style="margin:0">ลบมาก</span></div>
+        <label class="chk" id="edInnerRow"><input type="checkbox" id="edInner"> <span>ลบพื้นหลังที่อยู่ด้านในด้วย (เช่น ในห่วง ในโซ่)</span></label>
+        <div class="ed-sec row">สีข้อต่อ <select id="edLink"></select></div>
+        <div id="edDangle">
+          <div class="ed-sec row">ห้อยจาก
+            <button class="tab" type="button" data-span="1">1 ข้อ</button>
+            <button class="tab" type="button" data-span="2">2 ข้อ (มีโซ่)</button>
+          </div>
+          <div class="ed-sec">ขนาดตัวห้อย <b id="edSizeV"></b>
+            <input type="range" id="edSize" min="4" max="40" step="0.5" style="width:100%">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn dark" id="edCancel">ยกเลิก</button>
+      <button class="btn" id="edDone">✓ เสร็จ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Preview modal -->
+<div class="modal" id="prevModal">
+  <div class="box wide">
+    <h3>ภาพที่จะบันทึก</h3>
+    <p class="sub" style="margin:0">เรียงเป็นเส้นตรงเส้นเดียว เลื่อนซ้าย-ขวาเพื่อดูทุกช่อง</p>
+    <div class="hscroll" id="prevScroll"><img id="prevImg" alt="ตัวอย่างสร้อย"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn dark sm" id="prevFit">↔ ย่อพอดีจอ</button>
+      <button class="btn dark" id="prevClose">ปิด</button>
+      <button class="btn" id="prevSave">💾 บันทึกภาพ</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI modal -->
+<div class="modal" id="aiModal">
+  <div class="box wide">
+    <h3>✨ AI ช่วยจัดเรียง</h3>
+    <p class="sub">AI วิเคราะห์ <b>สีหลักหลายสีของแต่ละรูป</b> (ไม่ใช่แค่สีเฉลี่ย) และ <b>เนื้อหาในรูป</b> แล้วแสดงตัวอย่างให้ดูก่อนใช้จริง • รูปที่ล็อก 📌 จะอยู่ที่เดิม • ถ้าเลือกช่องไว้ จะใช้รูปนั้นเป็น “จุดเด่น”</p>
+    <div class="modes" id="aiModes">
+      <button class="mode" data-mode="rainbow"><b>🌈 ไล่เฉดสีรุ้ง</b><small>แดง → ส้ม → เหลือง → เขียว → ฟ้า → ม่วง → ชมพู แล้วตามด้วยโทนขาว-ดำ</small></button>
+      <button class="mode" data-mode="harmony"><b>🎨 โทนกลมกลืน</b><small>รูปที่สีคล้ายกันอยู่ติดกัน เปลี่ยนโทนแบบนุ่มนวลรอบข้อมือ</small></button>
+      <button class="mode" data-mode="light"><b>🌗 สว่าง → เข้ม</b><small>ไล่ความสว่างแบบออมเบร จากรูปโทนสว่างไปโทนเข้ม</small></button>
+      <button class="mode" data-mode="center"><b>⭐ จุดเด่นตรงกลาง</b><small>รูปเด่นอยู่กลาง รูปโทนคล้ายกันกระจายออกสองข้างแบบสมมาตร</small></button>
+      <button class="mode" data-mode="content"><b>👥 จัดกลุ่มตามเนื้อหารูป</b><small>คนเดี่ยว / คู่ / กลุ่ม / สัตว์เลี้ยง / วิว-สิ่งของ แล้วไล่ทั้งสีและความคล้ายของภาพในแต่ละกลุ่ม</small></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="aiCrop"> <span>🎯 <b>จัดกรอบอัตโนมัติ</b> — หาใบหน้า/ตัวแบบในรูป แล้วเลื่อน-ซูมให้อยู่กลางชาร์ม (ใช้ได้กับทุกแบบ)</span></label>
+    <p class="sub" id="aiStatus" style="margin:12px 0 0"></p>
+    <div class="ai-prev" id="aiPreview"></div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn dark" id="aiClose">ปิด</button>
+      <button class="btn" id="aiApply" disabled>✅ ใช้การจัดเรียงนี้</button>
+    </div>
+    <p class="sub" style="margin:10px 0 0;font-size:13px">ประมวลผลในเครื่องของคุณ รูปไม่ถูกส่งไปที่ไหน • โหมดเนื้อหารูปและจัดกรอบจะโหลดโมเดล AI ครั้งแรกประมาณ 10 MB</p>
+  </div>
+</div>
+
+<!-- Notice modal -->
+<div class="modal" id="noticeModal">
+  <div class="box">
+    <h3>บันทึกภาพจัดเรียงแล้ว ✅</h3>
+    <div class="warn">
+      <b>ยังไม่เสร็จนะคะ!</b> เว็บนี้ <b>ไม่ได้ส่งภาพให้ร้านอัตโนมัติ</b><br>
+      รบกวนส่งในแชท LINE ของร้าน 2 อย่าง:<br>
+      1) <b>ภาพจัดเรียง</b> ที่เพิ่งบันทึก<br>
+      2) <b>ภาพต้นฉบับทุกภาพ</b> ที่ใช้ — <b>ส่งทีละภาพ</b> ตามลำดับช่อง 1, 2, 3 …
+    </div>
+    <div class="row" style="justify-content:center;margin:12px 0">
+      <a class="btn line" data-line target="_blank" rel="noopener">เปิด LINE ร้าน</a>
+    </div>
+    <p class="sub">ถ้าภาพไม่ถูกบันทึก ให้กดค้างที่ภาพด้านล่างแล้วเลือก “บันทึกรูปภาพ”</p>
+    <div class="hscroll"><img id="noticeImg" alt="ภาพจัดเรียง"></div>
+    <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0">
+      <input type="checkbox" id="noticeCheck"> ฉันเข้าใจแล้ว ต้องส่งภาพให้ร้านทาง LINE เอง
+    </label>
+    <div class="row" style="justify-content:center"><button class="btn" id="noticeClose" disabled>ปิด</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========= ตั้งค่า (แก้ตรงนี้) ========= */
+const CONFIG = {
+  lineUrl: 'https://lin.ee/oU3uPWh',      // ลิงก์ LINE ของร้าน
+  tiktokUrl: 'https://www.tiktok.com/@italiancharmmm',    // ลิงก์ TikTok ของร้าน
+  adminPasscode: 'memo2025',                          // รหัสเข้าหลังบ้าน (เปิดด้วย ...netlify.app/#admin)
+  minSlots: 5,
+  maxSlots: 23,
+  defaultSlots: 15,
+  faceAspect: 1.6,     // สัดส่วนกว้าง÷สูงของรูปบนหน้าชาร์ม (ชาร์มจริง 1.0 × 0.9 ซม. หน้ารูปประมาณ 0.93 × 0.58 ซม.)
+  exportPerRow: 0      // ภาพที่บันทึก: 0 = เส้นตรงเส้นเดียว, ใส่เลข เช่น 8 = ขึ้นแถวใหม่
+};
+/* ===================================== */
+
+const A = CONFIG.faceAspect;
+const ROOT = document.documentElement;
+ROOT.style.setProperty('--aspect', A);
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-line]').forEach(a => a.href = CONFIG.lineUrl);
+document.querySelectorAll('[data-tiktok]').forEach(a => a.href = CONFIG.tiktokUrl);
+
+let count = CONFIG.defaultSlots;
+let slots = new Array(count).fill(null);
+let selected = null, swapFrom = null, fileTarget = null, undoSnapshot = null;
+let imgUid = 0;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- รูปภาพ ---------- */
+function loadImage(src){
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+function toSource(im, maxSide){
+  const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+  const s = Math.min(1, maxSide / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  c._uid = ++imgUid;
+  return c;
+}
+async function fileToSlot(file){
+  const url = URL.createObjectURL(file);
+  try { const im = await loadImage(url); return { img: toSource(im, 1600), zoom: 1, ox: 0, oy: 0 }; }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
+}
+/* ระยะเลื่อนสูงสุดของรูป (สัดส่วนของความกว้าง/ความสูงช่อง) */
+function maxOff(s){
+  const w = s.img.width, h = s.img.height, k = Math.max(A / w, 1 / h) * s.zoom;
+  return { mx: Math.max(0, (w * k - A) / 2 / A), my: Math.max(0, (h * k - 1) / 2) };
+}
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function drawSlot(ctx, s, x, y, W, H, radius){
+  const w = s.img.width, h = s.img.height, k = Math.max(W / w, H / h) * s.zoom;
+  const dw = w * k, dh = h * k, m = maxOff(s);
+  const cx = x + W / 2 + clamp(s.ox, -m.mx, m.mx) * W;
+  const cy = y + H / 2 + clamp(s.oy, -m.my, m.my) * H;
+  ctx.save(); rr(ctx, x, y, W, H, radius || 0); ctx.clip();
+  ctx.fillStyle = '#000'; ctx.fillRect(x, y, W, H);
+  ctx.drawImage(s.img, cx - dw / 2, cy - dh / 2, dw, dh);
+  ctx.restore();
+}
+/* ---------- วาดชาร์ม 1 ชิ้นแบบชาร์มจริง (1.0 × 0.9 ซม.) ----------
+   แกนโค้งบน-ล่าง (rail) + แผ่นหน้าเหล็กเงา + รูปบนหน้า  กว้าง w สูง 0.9w */
+/* ---------- สีของชาร์มเปล่า (แก้/เพิ่มสีตรงนี้) ----------
+   base = สีหลัก, gloss = ความเงา (1 = เงาวาว, 0.3 = ด้าน/ซาติน), c3/r3 = สีและความด้านในโหมด 3D */
+const METALS = {
+  rosegold:  { name: 'โรสโกลด์',       base: '#c99479', gloss: 0.55, c3: 0xe0ad92, r3: 0.32 },
+  silver:    { name: 'สีเงิน',          base: '#c6cad1', gloss: 1,    c3: 0xe2e5ea, r3: 0.14 },
+  pinkmetal: { name: 'ชมพูเมทัลลิก',    base: '#b98aa8', gloss: 0.85, c3: 0xd6a3c3, r3: 0.2 },
+  lavender:  { name: 'ม่วงลาเวนเดอร์', base: '#a8a1cc', gloss: 0.35, c3: 0xbfb8e3, r3: 0.45 },
+  pinkmatte: { name: 'ชมพูนู้ด',        base: '#cc9da1', gloss: 0.35, c3: 0xe6b6ba, r3: 0.45 },
+  black:     { name: 'ดำ',             base: '#2f2f34', gloss: 0.45, c3: 0x4a4a52, r3: 0.36 },
+  gold:      { name: 'ทอง',            base: '#c9a14a', gloss: 1,    c3: 0xffd98c, r3: 0.14 }
+};
+function shade(hex, t){
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
+  const m = c.map(v => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)));
+  return `rgb(${m[0]},${m[1]},${m[2]})`;
+}
+function metalPal(key){
+  const m = METALS[key] || METALS.silver, b = m.base, G = m.gloss;
+  return {
+    rail: [[0, shade(b, -.5)], [.12, shade(b, -.1)], [.3, shade(b, .25 + .55 * G)], [.42, shade(b, .15 + .3 * G)], [.62, shade(b, -.15)], [.84, shade(b, -.35)], [1, shade(b, -.55)]],
+    plate: [[0, shade(b, .15 + .6 * G)], [.35, shade(b, .02)], [.55, shade(b, .1 + .45 * G)], [.8, shade(b, -.12 - .1 * G)], [1, shade(b, .08)]],
+    edge: shade(b, -.55), matte: G < 0.6
+  };
+}
+function drawRail(ctx, x, y, w, h, stops){
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  (stops || [[0, '#6f737d'], [.12, '#b9bdc5'], [.3, '#fbfcfe'], [.42, '#eef0f3'], [.62, '#a3a7b0'], [.84, '#7c808a'], [1, '#575b65']])
+    .forEach(([o, c]) => g.addColorStop(o, c));
+  ctx.save(); rr(ctx, x, y, w, h, h * 0.42); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = Math.max(0.6, h * 0.04); ctx.strokeStyle = 'rgba(40,42,50,.75)'; ctx.stroke();
+  /* ขอบปลายแกนให้ดูเป็นทรงกระบอก */
+  const e = h * 0.55, ge = ctx.createLinearGradient(x, 0, x + e, 0);
+  ge.addColorStop(0, 'rgba(60,62,70,.55)'); ge.addColorStop(1, 'rgba(60,62,70,0)');
+  ctx.fillStyle = ge; rr(ctx, x, y, w, h, h * 0.42); ctx.fill();
+  const ge2 = ctx.createLinearGradient(x + w, 0, x + w - e, 0);
+  ge2.addColorStop(0, 'rgba(60,62,70,.55)'); ge2.addColorStop(1, 'rgba(60,62,70,0)');
+  ctx.fillStyle = ge2; rr(ctx, x, y, w, h, h * 0.42); ctx.fill();
+  ctx.restore();
+}
+const LINK = { railH: 0.165, plateInset: 0.14, photoPad: 0.03 };   // สัดส่วนจากรูปขนาดจริง
+function photoRect(x, y, w){
+  const h = w * 0.9, rh = h * LINK.railH;
+  const px = x, pw = w * 0.985, py = y + rh * 0.85, ph = h - rh * 1.7;
+  const fw = pw - w * LINK.photoPad * 2, fh = fw / A;
+  return { px, py, pw, ph, fx: px + (pw - fw) / 2, fy: py + (ph - fh) / 2, fw, fh };
+}
+function drawLink(ctx, s, x, y, w, opt){
+  const h = w * 0.9, rh = h * LINK.railH;
+  const mk = s && (s.blank ? s.metal : s.kind ? s.link : null);
+  const pal = mk ? metalPal(mk) : null;
+  drawRail(ctx, x + w * 0.02, y, w * 0.98, rh, pal && pal.rail);
+  drawRail(ctx, x + w * 0.02, y + h - rh, w * 0.98, rh, pal && pal.rail);
+  const r = photoRect(x, y, w);
+  /* แผ่นหน้าเหล็กเงา */
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = w * 0.03; ctx.shadowOffsetY = w * 0.008;
+  const g = ctx.createLinearGradient(r.px, r.py, r.px + r.pw * 0.6, r.py + r.ph);
+  (pal ? pal.plate : [[0, '#ffffff'], [.35, '#d9dce2'], [.55, '#f3f4f7'], [.8, '#b8bcc5'], [1, '#e6e8ec']]).forEach(([o, c]) => g.addColorStop(o, c));
+  rr(ctx, r.px, r.py, r.pw, r.ph, w * 0.022); ctx.fillStyle = g; ctx.fill();
+  ctx.restore();
+  ctx.save(); rr(ctx, r.px, r.py, r.pw, r.ph, w * 0.022);
+  ctx.lineWidth = Math.max(0.6, w * 0.006); ctx.strokeStyle = pal ? pal.edge : '#6d717b'; ctx.stroke();
+  /* ขอบซ้ายพับ (ส่วนที่เกี่ยวกับชิ้นข้าง ๆ) */
+  const gl = ctx.createLinearGradient(r.px, 0, r.px + w * 0.035, 0);
+  gl.addColorStop(0, 'rgba(70,72,80,.6)'); gl.addColorStop(1, 'rgba(70,72,80,0)');
+  ctx.clip(); ctx.fillStyle = gl; ctx.fillRect(r.px, r.py, w * 0.035, r.ph);
+  /* ผิวด้าน/ซาติน: เส้นขนแมวบาง ๆ */
+  if (pal && pal.matte){
+    ctx.globalAlpha = 0.07; ctx.fillStyle = '#fff';
+    for (let k = 0, yy = r.py; yy < r.py + r.ph; k++, yy += w * 0.012) if (k % 3 !== 1) ctx.fillRect(r.px, yy, r.pw, w * 0.004);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  if (s && s.blank) return;
+  if (s && s.kind === 'charm'){ if (s.pic) ctx.drawImage(s.pic, x, y, w, h); return; }
+  if (s && s.kind) return;
+  if (s){
+    drawSlot(ctx, s, r.fx, r.fy, r.fw, r.fh, w * 0.012);
+    /* เงาเคลือบใส (epoxy) */
+    ctx.save(); rr(ctx, r.fx, r.fy, r.fw, r.fh, w * 0.012); ctx.clip();
+    const gg = ctx.createLinearGradient(r.fx, r.fy, r.fx + r.fw * 0.5, r.fy + r.fh);
+    gg.addColorStop(0, 'rgba(255,255,255,.22)'); gg.addColorStop(.35, 'rgba(255,255,255,.04)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gg; ctx.fillRect(r.fx, r.fy, r.fw, r.fh); ctx.restore();
+  } else if (!(opt && opt.blank)){
+    ctx.save(); ctx.setLineDash([w * 0.03, w * 0.025]); ctx.lineWidth = w * 0.012; ctx.strokeStyle = 'rgba(47,107,31,.9)';
+    rr(ctx, r.fx + w * 0.02, r.fy + w * 0.02, r.fw - w * 0.04, r.fh - w * 0.04, w * 0.02); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = '#2f6b1f'; ctx.lineWidth = w * 0.022; ctx.lineCap = 'round';
+    const cx = r.fx + r.fw / 2, cy = r.fy + r.fh / 2, q = w * 0.065;
+    ctx.beginPath(); ctx.moveTo(cx - q, cy); ctx.lineTo(cx + q, cy); ctx.moveTo(cx, cy - q); ctx.lineTo(cx, cy + q); ctx.stroke();
+  }
+}
+
+/* ---------- ตัวห้อย: แขวนใต้ชาร์มช่องไหนก็ได้ (slot.pend) ----------
+   ระบบวาดห่วงเอง และหา "จุดแขวน" บนสุดของรูปตัวห้อยอัตโนมัติ ให้ห้อยตรงกลางเสมอ
+   แบบ 1 ข้อ: size = ความยาว (มม.)   แบบโซ่ 2 ข้อ: ขยายอัตโนมัติให้ห่วงซ้าย-ขวาตรงกับ 2 ข้อ */
+const PITCH = 10.2, RING_Y = 9.55, RING_R = 0.75, PEND_TOP = 10.05;   // มม. วัดจากขอบบนข้อต่อ
+function anchorsOf(img, span){
+  const key = '_anc' + span; if (img[key]) return img[key];
+  const k = Math.min(1, 220 / Math.max(img.width, img.height)), W = Math.max(1, Math.round(img.width * k)), H = Math.max(1, Math.round(img.height * k));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+  const d = g.getImageData(0, 0, W, H).data;
+  const find = (x0, x1) => {
+    let top = -1;
+    for (let y = 0; y < H && top < 0; y++) for (let x = x0; x < x1; x++) if (d[(y * W + x) * 4 + 3] > 60){ top = y; break; }
+    if (top < 0) return (x0 + x1) / 2 / W;
+    let sx = 0, n = 0; const band = Math.max(2, Math.round(H * 0.05));
+    for (let y = top; y < Math.min(H, top + band); y++) for (let x = x0; x < x1; x++) if (d[(y * W + x) * 4 + 3] > 60){ sx += x + 0.5; n++; }
+    return sx / n / W;
+  };
+  return img[key] = span === 2 ? [find(0, W >> 1), find(W >> 1, W)] : [find(0, W)];
+}
+function pendLayout(p){
+  const im = p.img, W = im.width, H = im.height, a = anchorsOf(im, p.span);
+  let k;   // มม. ต่อพิกเซล
+  if (p.span === 2){ const dpx = (a[1] - a[0]) * W; k = dpx > W * 0.2 ? PITCH / dpx : 16 / W; }
+  else k = (+p.size || 11) / H;
+  return { k, x0: -a[0] * W * k, w: W * k, h: H * k, rings: p.span === 2 ? [0, PITCH] : [0] };
+}
+function drawJumpRing(ctx, x, y, r){
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.lineWidth = r * 0.55; ctx.strokeStyle = '#5d616b'; ctx.stroke();
+  const g = ctx.createLinearGradient(x - r, y - r, x + r, y + r); g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#c9cdd4'); g.addColorStop(1, '#f2f3f6');
+  ctx.lineWidth = r * 0.32; ctx.strokeStyle = g; ctx.stroke(); ctx.restore();
+}
+/* cx = กึ่งกลางข้อต่อที่แขวน, top = ขอบบนข้อต่อ, ppm = พิกเซลต่อมม. */
+function drawPendAt(ctx, p, cx, top, ppm){
+  if (!p || !p.img) return;
+  const L = pendLayout(p);
+  L.rings.forEach(rx => drawJumpRing(ctx, cx + rx * ppm, top + RING_Y * ppm, RING_R * ppm));
+  ctx.drawImage(p.img, cx + L.x0 * ppm, top + PEND_TOP * ppm, L.w * ppm, L.h * ppm);
+}
+const pendDrop = p => PEND_TOP + pendLayout(p).h - 9;   // ห้อยลงต่ำกว่าข้อต่อกี่มม.
+/* ตัวอย่าง: ตัวห้อยบนข้อต่อเงินเปล่า ให้พอดีกรอบ */
+function drawDangleScene(ctx, CW, CH, p){
+  const L = pendLayout(p), linksW = p.span === 2 ? 10 + PITCH : 10;
+  const xmin = Math.min(0, 5 + L.x0), xmax = Math.max(linksW, 5 + L.x0 + L.w), ymax = PEND_TOP + L.h;
+  const k = Math.min(CW / (xmax - xmin + 1), CH / (ymax + 1));
+  const ox = (CW - (xmax - xmin) * k) / 2 - xmin * k, oy = (CH - ymax * k) / 2;
+  const blank = { blank: true, metal: 'silver' };
+  drawLink(ctx, blank, ox, oy, 10 * k);
+  if (p.span === 2) drawLink(ctx, blank, ox + PITCH * k, oy, 10 * k);
+  drawPendAt(ctx, p, ox + 5 * k, oy, k);
+}
+const isPhoto = s => !!(s && s.img);
+const hasChain = s => !!(s && s.pend && s.pend.span === 2);
+/* ตัวห้อยแบบโซ่แขวน 2 ช่อง: ช่องถัดไปห้ามมีตัวห้อยซ้อน และช่องสุดท้ายแขวนแบบโซ่ไม่ได้ */
+function dropPendOf(i){ const s = slots[i]; if (!s || !s.pend) return; delete s.pend; if (s.blank && s.auto) slots[i] = null; }
+function cleanPairs(){
+  for (let i = 0; i < count; i++){
+    if (!hasChain(slots[i])) continue;
+    if (i >= count - 1){ dropPendOf(i); continue; }
+    dropPendOf(i + 1); i++;
+  }
+}
+function units(){
+  const U = [];
+  for (let i = 0; i < count; i++){
+    if (hasChain(slots[i]) && i + 1 < count){ U.push([slots[i], slots[i + 1]]); i++; }
+    else U.push([slots[i]]);
+  }
+  return U;
+}
+const unitAt = (U, i) => { let k = 0; for (let j = 0; j < U.length; j++){ if (i < k + U[j].length) return j; k += U[j].length; } return -1; };
+const unitStart = (U, j) => U.slice(0, j).reduce((a, u) => a + u.length, 0);
+/* สลับช่อง i กับ j (คืนค่าตำแหน่งใหม่ของชิ้นที่อยู่ช่อง i) */
+function swapSlots(i, j){
+  const U = units(), a = unitAt(U, i), b = unitAt(U, j);
+  if (a < 0 || b < 0 || a === b) return i;
+  [U[a], U[b]] = [U[b], U[a]]; slots = U.flat();
+  return unitStart(U, b);
+}
+/* ลบรูป/ชาร์มในช่อง แต่ตัวห้อยยังอยู่ (เหลือเป็นข้อต่อเงินเปล่า) */
+function clearSlot(i){
+  const s = slots[i]; if (!s) return;
+  slots[i] = s.pend && !(s.blank && s.auto) ? { blank: true, metal: 'silver', auto: true, pend: s.pend } : null;
+}
+/* ใส่ของใหม่ลงช่อง โดยตัวห้อยเดิมยังแขวนอยู่ */
+function putSlot(i, obj){ const old = slots[i]; if (old && old.pend) obj.pend = old.pend; slots[i] = obj; }
+function extrasInfo(){
+  let n = 0, sum = 0;
+  slots.forEach(s => { if (!s) return; if (s.kind){ n++; sum += +s.price || 0; } if (s.pend){ n++; sum += +s.pend.price || 0; } });
+  return { n, sum };
+}
+const slotPrice = s => (s ? (s.kind ? +s.price || 0 : 0) + (s.pend ? +s.pend.price || 0 : 0) : 0);
+
+/* ---------- เส้นสร้อย + ซูม ---------- */
+let linkW = window.innerWidth > 700 ? 150 : 110;
+function setZoom(v, keepCenter){
+  const sc = $('#scroller');
+  const mid = sc.scrollLeft + sc.clientWidth / 2, old = linkW;
+  linkW = clamp(Math.round(v), 18, 240);
+  ROOT.style.setProperty('--slot', linkW + 'px');
+  $('#zoomR').value = linkW;
+  $('#strand').classList.toggle('tiny', linkW < 70);
+  if (keepCenter !== false) sc.scrollLeft = mid * (linkW / old) - sc.clientWidth / 2;
+}
+function fitAll(){
+  const sc = $('#scroller');
+  const avail = sc.clientWidth - 28;
+  const w = Math.floor(avail / (count + 0.012 * (count - 1)));
+  setZoom(w, false); sc.scrollLeft = 0;
+}
+function centerStrand(){
+  const sc = $('#scroller'), idx = selected !== null ? selected : Math.floor(count / 2);
+  const el = $('#strand').children[idx]; if (!el) return;
+  sc.scrollTo({ left: el.offsetLeft - (sc.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+}
+$('#zoomR').oninput = e => setZoom(+e.target.value);
+$('#zIn').onclick = () => setZoom(linkW * 1.2);
+$('#zOut').onclick = () => setZoom(linkW / 1.2);
+$('#fitAll').onclick = fitAll;
+$('#centerBtn').onclick = centerStrand;
+
+function render(){
+  cleanPairs();
+  const strand = $('#strand'); strand.innerHTML = '';
+  let maxPend = 0;
+  for (let i = 0; i < count; i++){
+    const el = document.createElement('div');
+    el.className = 'slot' + (selected === i || swapFrom === i ? ' sel' : '');
+    el.dataset.i = i;
+    const c = document.createElement('canvas'); c.width = 360; c.height = 324;
+    drawLink(c.getContext('2d'), slots[i], 1, 1, 358); el.appendChild(c);
+    const si = slots[i];
+    if (si && si.pend){
+      const P = si.pend, L = pendLayout(P), ppm = 24;
+      const xmin = Math.min(-1, L.x0) - 0.3, xmax = Math.max(L.rings[L.rings.length - 1] + 1, L.x0 + L.w) + 0.3, y0 = 8.4, y1 = PEND_TOP + L.h + 0.3;
+      const pc = document.createElement('canvas'); pc.className = 'pend';
+      pc.width = Math.round((xmax - xmin) * ppm); pc.height = Math.round((y1 - y0) * ppm);
+      drawPendAt(pc.getContext('2d'), P, -xmin * ppm, -y0 * ppm, ppm);
+      pc.style.width = `calc(var(--slot) * ${((xmax - xmin) / 10).toFixed(3)})`;
+      pc.style.left = `calc(50% + var(--slot) * ${(xmin / 10).toFixed(3)})`;
+      pc.style.top = `calc(var(--slot) * ${(y0 / 10).toFixed(3)})`;
+      el.appendChild(pc); maxPend = Math.max(maxPend, y1 - 9);
+    }
+    const n = document.createElement('span'); n.className = 'num'; n.textContent = i + 1; el.appendChild(n);
+    if (slots[i] && slots[i].locked){ const lk = document.createElement('span'); lk.className = 'lock'; lk.textContent = '📌'; el.appendChild(lk); }
+    const hd = document.createElement('button'); hd.className = 'handle'; hd.type = 'button'; hd.textContent = '⇄'; hd.setAttribute('aria-label', 'ลากเพื่อสลับช่อง');
+    hd.addEventListener('pointerdown', e => startDrag(i, e)); hd.addEventListener('click', e => e.stopPropagation());
+    el.appendChild(hd);
+    el.addEventListener('click', () => onSlotClick(i));
+    el.addEventListener('dblclick', () => { if (isPhoto(slots[i])) openCrop(i); });
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', e => onDrop(e, i));
+    strand.appendChild(el);
+  }
+  strand.style.paddingBottom = maxPend ? `calc(var(--slot) * ${(maxPend / 10 + 0.05).toFixed(3)})` : '';
+  const ex = extrasInfo();
+  $('#extraSum').innerHTML = ex.n ? `• ชาร์มพิเศษ <b style="color:var(--neon)">${ex.n}</b> ชิ้น` + (ex.sum ? ` รวม <b style="color:var(--neon)">฿${ex.sum}</b>` : '') : '';
+  $('#cnt').textContent = count;
+  $('#wristCm').textContent = (count * 1.0).toFixed(0);
+  $('#filled').textContent = slots.filter(Boolean).length;
+  $('#plus').disabled = count >= CONFIG.maxSlots;
+  $('#minus').disabled = count <= CONFIG.minSlots;
+  updateBar();
+  sync3D();
+}
+/* ลากปุ่ม ⇄ ไปวางบนช่องอื่นเพื่อสลับ (ใช้ได้ทั้งเมาส์และนิ้ว) */
+function startDrag(i, e){
+  e.preventDefault(); e.stopPropagation();
+  const src = $('#strand').children[i].querySelector('canvas');
+  const ghost = document.createElement('canvas'); ghost.width = 192; ghost.height = 173; ghost.className = 'drag-ghost';
+  ghost.getContext('2d').drawImage(src, 0, 0, 192, 173); document.body.appendChild(ghost);
+  const sc = $('#scroller');
+  let px = e.clientX, py = e.clientY, over = null, alive = true, raf = 0;
+  const place = () => { ghost.style.left = px + 'px'; ghost.style.top = py + 'px'; };
+  place();
+  const tick = () => {
+    if (!alive) return;
+    const r = sc.getBoundingClientRect();
+    if (px < r.left + 44) sc.scrollLeft -= 14; else if (px > r.right - 44) sc.scrollLeft += 14;
+    raf = requestAnimationFrame(tick);
+  };
+  tick();
+  const mark = idx => {
+    if (idx === over) return;
+    const kids = $('#strand').children;
+    if (over !== null && kids[over]) kids[over].classList.remove('over');
+    over = idx; if (idx !== null && kids[idx]) kids[idx].classList.add('over');
+  };
+  const move = ev => {
+    px = ev.clientX; py = ev.clientY; place();
+    const t = document.elementFromPoint(px, py), sl = t && t.closest ? t.closest('.slot') : null;
+    mark(sl ? +sl.dataset.i : null);
+  };
+  const end = ev => {
+    alive = false; cancelAnimationFrame(raf); ghost.remove();
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', end); window.removeEventListener('pointercancel', end);
+    if (ev.type === 'pointerup' && over !== null && over !== i){
+      selected = swapSlots(i, over); toast('สลับช่องแล้ว');
+    }
+    render();
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+}
+function updateBar(){
+  const bar = $('#bar');
+  if (swapFrom !== null){
+    bar.innerHTML = `<span>แตะช่องที่ต้องการสลับกับช่อง ${swapFrom + 1} (แตะบนสร้อย 3D ก็ได้)</span><button class="btn dark sm" data-act="cancel">ยกเลิก</button>`;
+  } else if (selected === null){
+    bar.innerHTML = '<span>แตะช่องเพื่อเลือก • ลากปุ่ม ⇄ ที่มุมช่องไปวางบนอีกช่องเพื่อสลับตำแหน่ง • วางไฟล์รูปลงบนช่องได้</span>';
+  } else {
+    const s = slots[selected];
+    bar.innerHTML = `<b style="color:var(--neon)">ช่องที่ ${selected + 1}</b>
+      <button class="btn sm" data-act="pick">เลือกรูป</button>` +
+      (s ? (s.blank ? `<span>ชาร์มเปล่า ${(METALS[s.metal] || METALS.silver).name}</span>` : s.kind ? `<span>⭐ ${esc(s.name || 'ชาร์ม')}${s.price ? ' ฿' + s.price : ''}</span>` : `<button class="btn dark sm" data-act="crop">ปรับ/ครอป</button>`) +
+            (s.pend ? `<span>🎀 ${esc(s.pend.name || 'ตัวห้อย')}${s.pend.price ? ' ฿' + s.pend.price : ''}</span><button class="btn dark sm" data-act="unpend">เอาตัวห้อยออก</button>` : '') + `
+            <button class="btn dark sm" data-act="swap">สลับช่อง</button>
+            <button class="btn dark sm${s.locked ? ' on' : ''}" data-act="lock">${s.locked ? '📌 ปลดล็อก' : '📌 ล็อกตำแหน่ง'}</button>
+            ${s.blank && s.auto ? '' : `<button class="btn dark sm" data-act="del">${s.kind || s.blank ? 'เอาออก' : 'ลบรูป'}</button>`}` : '');
+  }
+}
+$('#bar').addEventListener('click', e => {
+  const act = e.target.dataset.act; if (!act) return;
+  if (act === 'pick'){ fileTarget = selected; $('#fileOne').click(); }
+  if (act === 'crop') openCrop(selected);
+  if (act === 'swap'){ swapFrom = selected; render(); }
+  if (act === 'cancel'){ swapFrom = null; render(); }
+  if (act === 'lock'){ const s = slots[selected]; s.locked = !s.locked; toast(s.locked ? 'ล็อกแล้ว — AI จะไม่ย้ายรูปนี้' : 'ปลดล็อกแล้ว'); render(); }
+  if (act === 'del'){ clearSlot(selected); render(); }
+  if (act === 'unpend'){ dropPendOf(selected); render(); }
+});
+function onSlotClick(i){
+  if (swapFrom !== null){
+    if (i !== swapFrom){ swapSlots(swapFrom, i); toast('สลับช่องแล้ว'); }
+    swapFrom = null;
+  }
+  selected = i; render();
+}
+function moveSlot(i, dir){
+  const U = units(), a = unitAt(U, i), b = (a + dir + U.length) % U.length;
+  [U[a], U[b]] = [U[b], U[a]]; slots = U.flat(); selected = unitStart(U, b); render();
+}
+async function onDrop(e, i){
+  e.preventDefault();
+  const files = [...(e.dataTransfer.files || [])].filter(f => f.type.startsWith('image/'));
+  if (files.length) await placeFiles(files, i); else render();
+}
+async function placeFiles(files, startAt){
+  let added = 0, skipped = 0;
+  for (const f of files){
+    const idx = (startAt != null && added === 0) ? startAt : slots.findIndex(s => !s);
+    if (idx < 0){ skipped++; continue; }
+    try { putSlot(idx, await fileToSlot(f)); added++; } catch(e){ skipped++; }
+  }
+  render();
+  if (skipped) toast(`ใส่ได้ ${added} รูป เหลือ ${skipped} รูปที่ใส่ไม่ได้ (ช่องเต็มหรือไฟล์เสีย)`);
+  else if (added) toast(`ใส่รูปแล้ว ${added} รูป`);
+}
+$('#uploadBtn').onclick = () => $('#fileMulti').click();
+$('#fileMulti').onchange = async e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) await placeFiles(fs, null); };
+$('#fileOne').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f && fileTarget !== null) await placeFiles([f], fileTarget); };
+$('#plus').onclick = () => { if (count < CONFIG.maxSlots){ count++; slots.push(null); render(); } };
+$('#minus').onclick = () => {
+  if (count <= CONFIG.minSlots) return;
+  if (slots[count - 1] && !confirm('ช่องสุดท้ายมีชาร์มอยู่ ต้องการลบช่องนี้ใช่ไหม?')) return;
+  count--; slots.pop(); if (selected >= count) selected = null; if (swapFrom >= count) swapFrom = null; render();
+};
+$('#clearAll').onclick = () => {
+  if (!slots.some(Boolean)) return;
+  if (confirm('ล้างรูปทุกช่องใช่ไหม?')){ slots = new Array(count).fill(null); selected = null; swapFrom = null; render(); }
+};
+
+/* ---------- ครอป (ใช้ทั้งช่องสร้อย และเทมเพลตในหลังบ้าน) ---------- */
+let cropObj = null, cropDoneCb = null;
+const cc = $('#cropCanvas'), cctx = cc.getContext('2d');
+cc.width = 760; cc.height = Math.round(760 / A);
+function drawCrop(){
+  cctx.clearRect(0, 0, cc.width, cc.height);
+  if (cropObj) drawSlot(cctx, cropObj, 0, 0, cc.width, cc.height, 0);
+}
+function openCropFor(obj, title, done){
+  cropObj = obj; cropDoneCb = done || null;
+  $('#cropTitle').textContent = title; $('#zoom').value = obj.zoom;
+  $('#cropModal').classList.add('open'); drawCrop();
+}
+function openCrop(i){ if (slots[i] && slots[i].img) openCropFor(slots[i], `ปรับ/ครอปรูป (ช่อง ${i + 1})`, () => render()); }
+function closeCrop(){
+  $('#cropModal').classList.remove('open');
+  const o = cropObj, cb = cropDoneCb; cropObj = null; cropDoneCb = null;
+  if (cb) cb(o);
+}
+$('#zoom').oninput = e => {
+  const s = cropObj; if (!s) return; s.zoom = +e.target.value;
+  const m = maxOff(s); s.ox = clamp(s.ox, -m.mx, m.mx); s.oy = clamp(s.oy, -m.my, m.my); drawCrop();
+};
+let drag = null;
+cc.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; cc.setPointerCapture(e.pointerId); cc.style.cursor = 'grabbing'; });
+cc.addEventListener('pointermove', e => {
+  if (!drag || !cropObj) return;
+  const s = cropObj, r = cc.getBoundingClientRect(), m = maxOff(s);
+  s.ox = clamp(s.ox + (e.clientX - drag.x) / r.width, -m.mx, m.mx);
+  s.oy = clamp(s.oy + (e.clientY - drag.y) / r.height, -m.my, m.my);
+  drag = { x: e.clientX, y: e.clientY }; drawCrop();
+});
+['pointerup', 'pointercancel'].forEach(ev => cc.addEventListener(ev, () => { drag = null; cc.style.cursor = 'grab'; }));
+cc.addEventListener('wheel', e => {
+  e.preventDefault(); const z = $('#zoom'); z.value = clamp(+z.value - e.deltaY * 0.002, 1, 4); z.oninput({ target: z });
+}, { passive: false });
+$('#cropRot').onclick = () => {
+  const s = cropObj; if (!s) return;
+  const src = s.img, c = document.createElement('canvas'); c.width = src.height; c.height = src.width;
+  const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(src, 0, 0);
+  c._uid = ++imgUid; s.img = c; s.zoom = 1; s.ox = 0; s.oy = 0; $('#zoom').value = 1; drawCrop();
+};
+$('#cropReset').onclick = () => { const s = cropObj; if (!s) return; s.zoom = 1; s.ox = 0; s.oy = 0; $('#zoom').value = 1; drawCrop(); };
+$('#cropDone').onclick = closeCrop;
+$('#cropModal').addEventListener('click', e => { if (e.target.id === 'cropModal') closeCrop(); });
+
+/* ---------- สร้างภาพทั้งเส้น (สำหรับส่งร้าน) : เส้นตรงเส้นเดียว ---------- */
+function buildStrand(){
+  const lw = 400, lh0 = Math.round(lw * 0.9), gap = 5, pad = 50, label = 56, head = 100, rowGap = 30;
+  let pendH = 0; slots.forEach(s => { if (s && s.pend) pendH = Math.max(pendH, pendDrop(s.pend) + 0.4); });
+  const lh = lh0 + Math.round(pendH * lw / 10);
+  const perRow = CONFIG.exportPerRow > 0 ? Math.min(CONFIG.exportPerRow, count) : count;
+  const rows = Math.ceil(count / perRow);
+  const W = pad * 2 + perRow * lw + (perRow - 1) * gap;
+  const H = head + pad + rows * (lh + label) + (rows - 1) * rowGap;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#050505'; g.fillRect(0, 0, W, H);
+  g.textAlign = 'left'; g.font = '400 56px Anton, Impact, sans-serif';
+  g.fillStyle = '#ffffff'; g.fillText('MEMO ', pad, 70);
+  const mw = g.measureText('MEMO ').width;
+  g.fillStyle = '#72f04c'; g.fillText('CHARM', pad + mw, 70);
+  g.fillStyle = '#b3b3b3'; g.font = '500 30px Prompt, sans-serif'; g.textAlign = 'right';
+  const ex = extrasInfo();
+  g.fillText(count + ' ช่อง' + (ex.n ? ` • ชาร์มพิเศษ ${ex.n} ชิ้น` + (ex.sum ? ` ฿${ex.sum}` : '') : ''), W - pad, 66);
+  for (let r = 0; r < rows; r++){
+    const y = head + r * (lh + label + rowGap);
+    for (let k = 0; k < perRow; k++){
+      const i = r * perRow + k; if (i >= count) break;
+      const x = pad + k * (lw + gap);
+      drawLink(g, slots[i], x, y, lw, { blank: true });
+      const si = slots[i];
+      g.fillStyle = '#72f04c'; g.font = '700 32px Prompt, sans-serif'; g.textAlign = 'center';
+      g.fillText(String(i + 1) + (si && si.blank ? ' · ' + (METALS[si.metal] || METALS.silver).name : '') + (slotPrice(si) ? ' · ฿' + slotPrice(si) : ''), x + lw / 2, y + lh + 40);
+    }
+    /* ตัวห้อยวาดทีหลัง ให้ทับข้อต่อข้าง ๆ ได้ */
+    for (let k = 0; k < perRow; k++){
+      const i = r * perRow + k; if (i >= count) break;
+      const si = slots[i];
+      if (si && si.pend) drawPendAt(g, si.pend, pad + k * (lw + gap) + lw / 2, y, lw / 10);
+    }
+  }
+  return c;
+}
+function confirmEmpty(){
+  const empty = slots.filter(s => !s).length;
+  return !empty || confirm(`ยังมีช่องว่าง ${empty} ช่อง (จะเป็นชาร์มเหล็กเปล่า) ต้องการดำเนินการต่อใช่ไหม?`);
+}
+$('#previewBtn').onclick = () => {
+  if (!slots.some(Boolean)){ toast('ยังไม่มีรูปในช่อง'); return; }
+  $('#prevImg').src = buildStrand().toDataURL('image/png'); $('#prevModal').classList.add('open');
+};
+$('#prevClose').onclick = () => $('#prevModal').classList.remove('open');
+$('#prevSave').onclick = () => { $('#prevModal').classList.remove('open'); saveImage(); };
+$('#saveBtn').onclick = saveImage;
+async function saveImage(){
+  if (!slots.some(Boolean)){ toast('ยังไม่มีรูปในช่อง'); return; }
+  if (!confirmEmpty()) return;
+  const blob = await new Promise(r => buildStrand().toBlob(r, 'image/png'));
+  if (!blob){ toast('สร้างภาพไม่สำเร็จ ลองลดจำนวนช่องแล้วบันทึกใหม่'); return; }
+  const url = URL.createObjectURL(blob), name = 'memo-charm-design.png';
+  $('#noticeImg').src = url;
+  let ok = false;
+  try {
+    const dl = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+    if (dl){ await dl.save({ filename: name, data: blob }); ok = true; }
+  } catch(e){}
+  if (!ok){
+    try {
+      const f = new File([blob], name, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f] }); ok = true; }
+    } catch(e){ if (e && e.name === 'AbortError') ok = true; }
+  }
+  if (!ok){
+    try { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch(e){}
+  }
+  $('#noticeCheck').checked = false; $('#noticeClose').disabled = true;
+  $('#noticeModal').classList.add('open');
+}
+$('#prevFit').onclick = () => {
+  const h = $('#prevScroll'); h.classList.toggle('fit');
+  $('#prevFit').textContent = h.classList.contains('fit') ? '🔍 ขยายดู' : '↔ ย่อพอดีจอ';
+};
+$('#noticeCheck').onchange = e => $('#noticeClose').disabled = !e.target.checked;
+$('#noticeClose').onclick = () => $('#noticeModal').classList.remove('open');
+
+/* =========================================================
+   3D สร้อยข้อมือ (ขนาดจริง: ชาร์ม 1 ชิ้น 10 × 9 มม.)
+   ========================================================= */
+const D3 = { ready: false, loading: false, visible: false, full: false, spin: true, labels: true, wrist: false };
+function sync3D(){ update3DPanel(); if (D3.ready) D3.sync(); }
+
+function update3DPanel(){
+  const p = $('#d3Sel'); if (!p) return;
+  if (swapFrom !== null){
+    p.innerHTML = `<span>แตะชาร์มบนสร้อย 3D (หรือช่องด้านบน) ที่ต้องการสลับกับ <b>ช่อง ${swapFrom + 1}</b></span><button class="btn dark sm" data-a="cancel">ยกเลิก</button>`;
+  } else if (selected === null || selected >= count){
+    p.innerHTML = '<span>👆 แตะชาร์มบนสร้อยเพื่อเลือก แล้วเลื่อนซ้าย-ขวา หรือสลับตำแหน่งได้เลย • กด “หมุนมาด้านหน้า” เพื่อดูว่าชาร์มชิ้นนั้นจะอยู่บนข้อมือตรงไหน</span>';
+  } else {
+    const s = slots[selected];
+    p.innerHTML = `<b>ช่อง ${selected + 1}</b>
+      <button class="btn dark sm" data-a="left" aria-label="เลื่อนไปทางซ้าย">◀ เลื่อน</button>
+      <button class="btn dark sm" data-a="right" aria-label="เลื่อนไปทางขวา">เลื่อน ▶</button>
+      <button class="btn dark sm" data-a="swap">⇄ สลับกับช่องอื่น</button>
+      <button class="btn sm" data-a="front">🎯 หมุนมาด้านหน้า</button>` +
+      (s ? (isPhoto(s) ? `<button class="btn dark sm" data-a="crop">✂️ ครอป</button>` : '') + `
+            <button class="btn dark sm${s.locked ? ' on' : ''}" data-a="lock">📌 ${s.locked ? 'ปลดล็อก' : 'ล็อก'}</button>` :
+           `<button class="btn dark sm" data-a="pick">+ ใส่รูป</button>`);
+  }
+}
+$('#d3Sel').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]'); if (!a) return;
+  const act = a.dataset.a;
+  if (act === 'cancel'){ swapFrom = null; render(); }
+  if (selected === null) return;
+  if (act === 'left') moveSlot(selected, -1);
+  if (act === 'right') moveSlot(selected, 1);
+  if (act === 'swap'){ swapFrom = selected; render(); }
+  if (act === 'front' && D3.ready) D3.bringToFront(selected);
+  if (act === 'crop') openCrop(selected);
+  if (act === 'pick'){ fileTarget = selected; $('#fileOne').click(); }
+  if (act === 'lock'){ const s = slots[selected]; s.locked = !s.locked; render(); }
+});
+
+async function init3D(){
+  if (D3.ready || D3.loading) return; D3.loading = true;
+  const stage = $('#d3Stage'), msg = $('#d3Msg');
+  msg.hidden = false; msg.textContent = 'กำลังโหลด 3D…';
+  let THREE, OrbitControls, RoomEnvironment, RoundedBoxGeometry;
+  try {
+    THREE = await import('three');
+    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+    ({ RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js'));
+  } catch(e){ msg.textContent = 'โหลด 3D ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า'; D3.loading = false; return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch(e){ msg.textContent = 'อุปกรณ์นี้ไม่รองรับ 3D (WebGL)'; D3.loading = false; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(stage.clientWidth, stage.clientHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.insertBefore(renderer.domElement, stage.firstChild); msg.hidden = true;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(40, 70, 60); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xb8ff9c, 0.55); rim.position.set(-60, 25, -50); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1d261b, 0.35));
+
+  const cam = new THREE.PerspectiveCamera(32, stage.clientWidth / stage.clientHeight, 1, 3000);
+  const controls = new OrbitControls(cam, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.rotateSpeed = 0.8; controls.autoRotate = D3.spin; controls.autoRotateSpeed = 1.4;
+  controls.addEventListener('start', () => { setSpin(false); camAnim = null; $('#d3Hint').hidden = true; });
+
+  /* ----- วัสดุ ----- */
+  const steel = new THREE.MeshStandardMaterial({ color: 0xe2e5ea, metalness: 1, roughness: 0.14 });
+  const steelCore = new THREE.MeshStandardMaterial({ color: 0xc4c8cf, metalness: 1, roughness: 0.38 });
+  const ec = document.createElement('canvas'); ec.width = 512; ec.height = 320;
+  { const g = ec.getContext('2d'); g.fillStyle = '#eceef1'; g.fillRect(0, 0, 512, 320);
+    g.fillStyle = '#5a5e67'; g.font = 'bold 86px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('STAINLESS', 256, 110); g.fillText('STEEL', 256, 214); }
+  const etex = new THREE.CanvasTexture(ec); etex.colorSpace = THREE.SRGBColorSpace; etex.anisotropy = maxAniso;
+  const innerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: etex, metalness: 1, roughness: 0.32 });
+  const haloMat = new THREE.MeshBasicMaterial({ color: 0x72f04c, toneMapped: false });
+  const swapMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  const skin = new THREE.MeshStandardMaterial({ color: 0xd8a688, roughness: 0.6, metalness: 0 });
+
+  /* ----- รูปทรงชาร์ม (หน่วย มม.) ----- */
+  const rounded = (w, h, r) => {
+    const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+  };
+  const LW = 10, LH = 9, GAP = 0.2, BACK = 1.65;           // กว้าง 10 มม. สูง 9 มม.
+  const railG = new RoundedBoxGeometry(9.8, 1.55, 3.3, 5, 0.74);   // แกนโค้งบน-ล่าง
+  const coreG = new RoundedBoxGeometry(9.6, 6.6, 2.6, 2, 0.4);     // ตัวกลาง
+  const plateG = new THREE.ExtrudeGeometry(rounded(9.75, 6.15, 0.45), { depth: 0.36, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 3, curveSegments: 6 });
+  const PW = 9.15, PH = PW / A;
+  const photoG = new THREE.ShapeGeometry(rounded(PW, PH, 0.28), 6);
+  { const uv = photoG.attributes.uv, pos = photoG.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / PW + 0.5, pos.getY(i) / PH + 0.5); }
+  const innerG = new THREE.PlaneGeometry(8.4, 5.25);
+  const faceG = new THREE.PlaneGeometry(LW, LH);
+  const ringG = new THREE.TorusGeometry(RING_R, 0.17, 10, 28), ringMat = steel;
+  const haloS = rounded(11.4, 10.4, 1.1); haloS.holes.push(rounded(10.5, 9.5, 0.7));
+  const haloG = new THREE.ShapeGeometry(haloS, 8);
+  const PLATE_Z = 1.22, PHOTO_Z = PLATE_Z + 0.36 + 0.1 + 0.015;
+
+  /* เงาบนพื้น */
+  const sc2 = document.createElement('canvas'); sc2.width = sc2.height = 256;
+  { const g = sc2.getContext('2d'), gr = g.createRadialGradient(128, 128, 40, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(.6, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }
+  const shadowTex = new THREE.CanvasTexture(sc2);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -6; scene.add(shadow);
+
+  const ring = new THREE.Group(); scene.add(ring);
+  let links = [], wrist = null, R = 30, camAnim = null, ringAnim = null;
+
+  function buildWrist(){
+    if (wrist){ scene.remove(wrist); wrist.geometry.dispose(); }
+    const rin = R - BACK - 0.35;
+    const prof = [[0.0, -95], [1.28, -94], [1.27, -70], [1.18, -42], [1.07, -18], [1.0, -6], [0.985, 0], [1.0, 6], [1.07, 16], [1.16, 28], [1.2, 40], [1.16, 50], [1.0, 58], [0.7, 64], [0.0, 67]];
+    const pts = prof.map(([r, y]) => new THREE.Vector2(Math.max(0.001, r * rin), y));
+    wrist = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), skin);
+    wrist.scale.z = 0.74; wrist.visible = D3.wrist; scene.add(wrist);
+  }
+  function build(){
+    links.forEach(L => { if (L.tex){ L.tex.dispose(); L.mat.dispose(); } dropPend(L); ring.remove(L.g); L.lab.remove(); });
+    links = [];
+    const n = count;
+    R = (LW + GAP) / (2 * Math.tan(Math.PI / n)) + BACK;    // ด้านในชิดกัน ด้านนอกมีร่องเล็ก ๆ แบบของจริง
+    for (let i = 0; i < n; i++){
+      const g = new THREE.Group(); g.userData.idx = i;
+      const top = new THREE.Mesh(railG, steel); top.position.set(0.1, (LH - 1.55) / 2, 0); g.add(top);
+      const bot = new THREE.Mesh(railG, steel); bot.position.set(0.1, -(LH - 1.55) / 2, 0); g.add(bot);
+      const core = new THREE.Mesh(coreG, steelCore); g.add(core);
+      const plate = new THREE.Mesh(plateG, steel); plate.position.set(-0.15, 0, PLATE_Z); g.add(plate);
+      const photo = new THREE.Mesh(photoG, steel); photo.position.set(-0.15, 0, PHOTO_Z); photo.visible = false; g.add(photo);
+      const inner = new THREE.Mesh(innerG, innerMat); inner.position.set(0, 0, -1.32); inner.rotation.y = Math.PI; g.add(inner);
+      const halo = new THREE.Mesh(haloG, haloMat); halo.position.set(-0.05, 0, 2.0); halo.visible = false; g.add(halo);
+      const face = new THREE.Mesh(faceG, steel); face.position.set(0, 0, 1.9); face.visible = false; g.add(face);
+      ring.add(g);
+      const lab = document.createElement('div'); lab.className = 'd3lab'; lab.textContent = i + 1;
+      $('#d3Labels').appendChild(lab);
+      links.push({ g, photo, halo, face, lab, top, bot, core, plate, inner, pm: null, key: null, tex: null, mat: null, th: i * 2 * Math.PI / n });
+    }
+    shadow.scale.set(R * 3.2, R * 3.2, 1);
+    controls.minDistance = R * 1.25; controls.maxDistance = R * 10;
+    buildWrist();
+    D3.n = n;
+  }
+  const metalMats = {};
+  function metalMat(key){
+    if (metalMats[key]) return metalMats[key];
+    const m = METALS[key] || METALS.silver;
+    return metalMats[key] = {
+      shell: new THREE.MeshStandardMaterial({ color: m.c3, metalness: 1, roughness: key === 'silver' ? m.r3 : Math.max(m.r3, 0.3), envMapIntensity: key === 'silver' ? 1 : 1.6 }),
+      core: new THREE.MeshStandardMaterial({ color: m.c3, metalness: 1, roughness: Math.min(0.6, m.r3 + 0.2) }),
+      inner: new THREE.MeshStandardMaterial({ color: m.c3, map: etex, metalness: 1, roughness: m.r3 + 0.1 })
+    };
+  }
+  function imgTex(im){
+    const t = new THREE.Texture(im); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t;
+  }
+  const itemMat = tex => new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.42, metalness: 0.1, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32 });
+  function dropPend(L){
+    if (!L.pm) return; L.g.remove(L.pm);
+    L.pm.traverse(o => { if (o.isMesh && o.material !== ringMat){ if (o.material.map) o.material.map.dispose(); o.material.dispose(); o.geometry.dispose(); } });
+    L.pm = null;
+  }
+  /* ตัวห้อย 3D: ห่วงโลหะ + แผ่นภาพตัวห้อย (แบบโซ่ วางตามแนวระหว่าง 2 ข้อ) */
+  function addPend(L, P){
+    const Ly = pendLayout(P), grp = new THREE.Group();
+    let c = 0;
+    if (P.span === 2){ const st = 2 * Math.PI / count; c = 2 * R * Math.sin(st / 2); grp.position.set(R * Math.sin(st) / 2, 0, R * (Math.cos(st) - 1) / 2); grp.rotation.y = st / 2; }
+    const sc = P.span === 2 ? c / PITCH : 1, ax = -c / 2, y2 = v => LH / 2 - v;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(Ly.w * sc, Ly.h * sc), itemMat(imgTex(P.img)));
+    m.position.set(ax + (Ly.x0 + Ly.w / 2) * sc, y2(PEND_TOP) - Ly.h * sc / 2, 0.55); grp.add(m);
+    Ly.rings.forEach(rx => { const r = new THREE.Mesh(ringG, ringMat); r.position.set(ax + rx * sc, y2(RING_Y), 0.55); grp.add(r); });
+    L.g.add(grp); L.pm = grp;
+  }
+  function setContent(i){
+    const L = links[i], s = slots[i];
+    const k = (!s ? '' : s.blank ? 'm:' + s.metal : s.kind ? `${s.kind}:${s.tid}:${s.link}` : `${s.img._uid}|${s.zoom}|${s.ox}|${s.oy}`) +
+              (s && s.pend ? `|p:${s.pend.tid}:${s.pend.span}:${s.pend.size}` : '');
+    if (L.key === k) return; L.key = k;
+    if (L.tex){ L.tex.dispose(); L.mat.dispose(); L.tex = L.mat = null; }
+    dropPend(L); L.face.visible = false;
+    if (s && s.pend) addPend(L, s.pend);
+    const mk = s && (s.blank ? s.metal : s.kind ? s.link : null);
+    const mm = mk ? metalMat(mk) : null;
+    L.top.material = L.bot.material = L.plate.material = mm ? mm.shell : steel;
+    L.core.material = mm ? mm.core : steelCore;
+    L.inner.material = mm ? mm.inner : innerMat;
+    if (!s || s.blank){ L.photo.visible = false; return; }
+    if (s.kind){
+      L.photo.visible = false;
+      if (s.kind === 'charm' && s.pic){ L.tex = imgTex(s.pic); L.mat = itemMat(L.tex); L.face.material = L.mat; L.face.visible = true; }
+      return;
+    }
+    const tc = document.createElement('canvas'); tc.width = 640; tc.height = Math.round(640 / A);
+    drawSlot(tc.getContext('2d'), s, 0, 0, tc.width, tc.height, 0);
+    L.tex = new THREE.CanvasTexture(tc); L.tex.colorSpace = THREE.SRGBColorSpace; L.tex.anisotropy = maxAniso;
+    L.mat = new THREE.MeshPhysicalMaterial({ map: L.tex, roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05 });
+    L.photo.material = L.mat; L.photo.visible = true;
+  }
+  function layout(){
+    links.forEach((L, i) => {
+      const pop = (i === selected || i === swapFrom) ? 1.1 : 0;
+      L.g.position.set((R + pop) * Math.sin(L.th), 0, (R + pop) * Math.cos(L.th));
+      L.g.rotation.y = L.th;
+      L.halo.visible = i === selected || i === swapFrom;
+      L.halo.material = i === swapFrom ? swapMat : haloMat;
+      L.lab.classList.toggle('sel', i === selected);
+    });
+  }
+  D3.sync = () => {
+    if (D3.n !== count){ build(); if (!D3.viewSet){ setView('angle', true); D3.viewSet = true; } }
+    for (let i = 0; i < count; i++) setContent(i);
+    layout();
+  };
+
+  /* ----- มุมกล้อง ----- */
+  const VIEWS = { front: [0, 0.1, 1], angle: [0, 0.62, 1], top: [0, 1, 0.001], side: [1, 0.12, 0.02], inside: [0, 0.75, -1] };
+  function fitDist(){
+    const ext = D3.wrist ? R * 1.5 : R + 3;
+    const v = cam.fov * Math.PI / 360, hh = Math.atan(Math.tan(v) * cam.aspect);
+    return ext * 1.12 / Math.sin(Math.min(v, hh));
+  }
+  function setView(name, instant){
+    const d = VIEWS[name], dir = new THREE.Vector3(d[0], d[1], d[2]).normalize();
+    /* หมุนตามวงสร้อย: มุม "ด้านหน้า" = มองชาร์มที่อยู่ตรงหน้าตอนนี้ */
+    const to = dir.multiplyScalar(fitDist());
+    if (instant){ cam.position.copy(to); cam.lookAt(0, 0, 0); controls.update(); camAnim = null; }
+    else camAnim = { from: cam.position.clone(), to, t: 0 };
+  }
+  D3.bringToFront = i => {
+    const L = links[i]; if (!L) return;
+    const az = Math.atan2(cam.position.x, cam.position.z);
+    let target = az - L.th, cur = ring.rotation.y;
+    target = cur + Math.atan2(Math.sin(target - cur), Math.cos(target - cur));
+    ringAnim = { from: cur, to: target, t: 0 }; setSpin(false);
+  };
+  function setSpin(on){
+    D3.spin = on; controls.autoRotate = on;
+    $('#d3Spin').textContent = on ? '⏸ หยุดหมุน' : '▶ หมุนอัตโนมัติ';
+    $('#d3Spin').classList.toggle('on', on);
+  }
+  setSpin(D3.spin);
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { setSpin(false); setView(b.dataset.view); });
+  $('#d3Spin').onclick = () => setSpin(!D3.spin);
+  $('#d3Num').onclick = () => { D3.labels = !D3.labels; $('#d3Num').classList.toggle('on', D3.labels); $('#d3Labels').hidden = !D3.labels; };
+  $('#d3Wrist').onclick = () => {
+    D3.wrist = !D3.wrist; wrist.visible = D3.wrist; shadow.visible = !D3.wrist;
+    $('#d3Wrist').classList.toggle('on', D3.wrist);
+    $('#d3Wrist').textContent = D3.wrist ? '🖐 ซ่อนข้อมือ' : '🖐 ใส่บนข้อมือ';
+    const dir = cam.position.clone().normalize();
+    camAnim = { from: cam.position.clone(), to: dir.multiplyScalar(fitDist()), t: 0 };
+  };
+
+  /* ----- แตะเพื่อเลือกชาร์ม ----- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  const dom = renderer.domElement;
+  dom.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  dom.addEventListener('pointerup', e => {
+    if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+    if (moved > 6) return;
+    const r = dom.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(ring.children, true).find(h => h.object.visible);
+    if (!hit) return;
+    let o = hit.object; while (o && o.userData.idx === undefined) o = o.parent;
+    if (o) onSlotClick(o.userData.idx);
+  });
+
+  /* ----- ลูป ----- */
+  const v3 = new THREE.Vector3(), nrm = new THREE.Vector3(), toCam = new THREE.Vector3();
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  function updateLabels(){
+    if (!D3.labels) return;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    links.forEach(L => {
+      v3.set(0, -(LH / 2 + 1.9), 1.4); L.g.localToWorld(v3);
+      nrm.set(Math.sin(L.th + ring.rotation.y), 0, Math.cos(L.th + ring.rotation.y));
+      toCam.copy(cam.position).sub(v3).normalize();
+      const facing = nrm.dot(toCam);
+      v3.project(cam);
+      L.lab.style.transform = `translate(${(v3.x + 1) / 2 * W}px,${(1 - v3.y) / 2 * H}px) translate(-50%,-50%)`;
+      L.lab.style.opacity = facing > 0.05 ? 1 : 0.18;
+    });
+  }
+  function loop(){
+    requestAnimationFrame(loop);
+    if (!D3.visible && !D3.full) return;
+    if (camAnim){
+      camAnim.t = Math.min(1, camAnim.t + 0.045); const k = ease(camAnim.t);
+      const len = camAnim.from.length() * (1 - k) + camAnim.to.length() * k;
+      cam.position.lerpVectors(camAnim.from, camAnim.to, k).setLength(len);
+      if (camAnim.t >= 1) camAnim = null;
+    }
+    if (ringAnim){
+      ringAnim.t = Math.min(1, ringAnim.t + 0.035);
+      ring.rotation.y = ringAnim.from + (ringAnim.to - ringAnim.from) * ease(ringAnim.t);
+      if (ringAnim.t >= 1) ringAnim = null;
+    }
+    controls.update(); renderer.render(scene, cam); updateLabels();
+  }
+  new ResizeObserver(() => {
+    const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+    renderer.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix();
+  }).observe(stage);
+
+  D3.ready = true; D3.loading = false;
+  D3.sync(); loop();
+}
+function setup3D(){
+  const stage = $('#d3Stage');
+  new IntersectionObserver(es => {
+    D3.visible = es[0].isIntersecting;
+    if (D3.visible) init3D();
+  }, { rootMargin: '250px' }).observe(stage);
+  $('#d3Full').onclick = () => toggleFull();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D3.full) toggleFull(false); });
+  update3DPanel();
+}
+function toggleFull(on){
+  D3.full = on === undefined ? !D3.full : on;
+  $('#d3Wrap').classList.toggle('full', D3.full);
+  document.body.style.overflow = D3.full ? 'hidden' : '';
+  $('#d3Full').textContent = D3.full ? '✕ ออกจากเต็มจอ' : '⛶ เต็มจอ';
+  if (D3.full) init3D();
+}
+
+/* =========================================================
+   AI ช่วยจัดเรียง (ทำงานในเครื่องลูกค้าทั้งหมด)
+   - สี: แยกสีหลักของแต่ละรูปด้วย k-means ในปริภูมิสี Lab (เน้นกลางภาพ)
+         เทียบความต่างสีด้วยสูตร CIEDE2000 (ตรงกับสายตาคน)
+   - เนื้อหา: ตรวจใบหน้า/คน/สัตว์ ด้วย MediaPipe + เทียบความคล้ายของภาพด้วย image embedding
+   - เรียงลำดับ: แก้ปัญหาเส้นทางสั้นสุด (TSP) ให้รูปข้างเคียงต่างกันน้อยที่สุด
+   ========================================================= */
+const LIN = new Float32Array(256);
+for (let i = 0; i < 256; i++){ const v = i / 255; LIN[i] = v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; }
+function rgb2lab(r, g, b){
+  r = LIN[r]; g = LIN[g]; b = LIN[b];
+  let x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047, y = r * 0.2126 + g * 0.7152 + b * 0.0722, z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+  const t = v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116;
+  x = t(x); y = t(y); z = t(z);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+function lab2rgb(L, a, b){
+  let y = (L + 16) / 116, x = a / 500 + y, z = y - b / 200;
+  const f = v => v ** 3 > 0.008856 ? v ** 3 : (v - 16 / 116) / 7.787;
+  x = f(x) * 0.95047; y = f(y); z = f(z) * 1.08883;
+  let r = x * 3.2406 + y * -1.5372 + z * -0.4986, g = x * -0.9689 + y * 1.8758 + z * 0.0415, bb = x * 0.0557 + y * -0.2040 + z * 1.0570;
+  const gm = v => clamp(Math.round((v > 0.0031308 ? 1.055 * Math.pow(v, 1 / 2.4) - 0.055 : 12.92 * v) * 255), 0, 255);
+  return `rgb(${gm(r)},${gm(g)},${gm(bb)})`;
+}
+function de2000(p, q){
+  const [L1, a1, b1] = p, [L2, a2, b2] = q, rad = Math.PI / 180, P7 = 6103515625;
+  const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2), Cb = (C1 + C2) / 2, Cb7 = Cb ** 7;
+  const G = 0.5 * (1 - Math.sqrt(Cb7 / (Cb7 + P7)));
+  const a1p = (1 + G) * a1, a2p = (1 + G) * a2;
+  const C1p = Math.hypot(a1p, b1), C2p = Math.hypot(a2p, b2);
+  const hf = (b, a) => { if (!a && !b) return 0; const x = Math.atan2(b, a) / rad; return x < 0 ? x + 360 : x; };
+  const h1p = hf(b1, a1p), h2p = hf(b2, a2p);
+  const dLp = L2 - L1, dCp = C2p - C1p;
+  let dhp = 0; if (C1p * C2p){ dhp = h2p - h1p; if (dhp > 180) dhp -= 360; else if (dhp < -180) dhp += 360; }
+  const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dhp * rad / 2);
+  const Lbp = (L1 + L2) / 2, Cbp = (C1p + C2p) / 2;
+  let hbp = h1p + h2p;
+  if (C1p * C2p){ if (Math.abs(h1p - h2p) > 180) hbp += hbp < 360 ? 360 : -360; hbp /= 2; }
+  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.20 * Math.cos((4 * hbp - 63) * rad);
+  const dTh = 30 * Math.exp(-(((hbp - 275) / 25) ** 2));
+  const Cbp7 = Cbp ** 7, RC = 2 * Math.sqrt(Cbp7 / (Cbp7 + P7));
+  const SL = 1 + 0.015 * (Lbp - 50) ** 2 / Math.sqrt(20 + (Lbp - 50) ** 2), SC = 1 + 0.045 * Cbp, SH = 1 + 0.015 * Cbp * T;
+  const RT = -Math.sin(2 * dTh * rad) * RC;
+  return Math.sqrt((dLp / SL) ** 2 + (dCp / SC) ** 2 + (dHp / SH) ** 2 + RT * (dCp / SC) * (dHp / SH));
+}
+/* k-means แบบถ่วงน้ำหนัก หาสีหลักของรูป */
+function kmeans(P, Wt, k){
+  const n = Wt.length; let tw = 0; const m = [0, 0, 0];
+  for (let i = 0; i < n; i++){ const w = Wt[i]; tw += w; m[0] += P[i * 3] * w; m[1] += P[i * 3 + 1] * w; m[2] += P[i * 3 + 2] * w; }
+  const C = [[m[0] / tw, m[1] / tw, m[2] / tw]];
+  const dmin = new Float32Array(n).fill(1e12);
+  while (C.length < k){
+    const c = C[C.length - 1]; let bi = 0, bv = -1;
+    for (let i = 0; i < n; i++){
+      const d = (P[i * 3] - c[0]) ** 2 + (P[i * 3 + 1] - c[1]) ** 2 + (P[i * 3 + 2] - c[2]) ** 2;
+      if (d < dmin[i]) dmin[i] = d;
+      const v = dmin[i] * Wt[i]; if (v > bv){ bv = v; bi = i; }
+    }
+    C.push([P[bi * 3], P[bi * 3 + 1], P[bi * 3 + 2]]);
+  }
+  const as = new Uint8Array(n);
+  for (let it = 0; it < 12; it++){
+    const S = C.map(() => [0, 0, 0, 0]);
+    for (let i = 0; i < n; i++){
+      let bj = 0, bd = 1e12;
+      for (let j = 0; j < k; j++){ const c = C[j]; const d = (P[i * 3] - c[0]) ** 2 + (P[i * 3 + 1] - c[1]) ** 2 + (P[i * 3 + 2] - c[2]) ** 2; if (d < bd){ bd = d; bj = j; } }
+      as[i] = bj; const w = Wt[i], s = S[bj]; s[0] += P[i * 3] * w; s[1] += P[i * 3 + 1] * w; s[2] += P[i * 3 + 2] * w; s[3] += w;
+    }
+    S.forEach((s, j) => { if (s[3] > 0) C[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; C[j].w = s[3] / tw; });
+  }
+  return C.filter(c => c.w > 0.025).map(c => ({ lab: [c[0], c[1], c[2]], w: c.w })).sort((a, b) => b.w - a.w);
+}
+function colorName(lab){
+  const [L, a, b] = lab, C = Math.hypot(a, b), h = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360;
+  if (C < 13) return L > 80 ? 'ขาว' : L < 30 ? 'ดำ/เข้ม' : 'เทา';
+  if (h >= 340 || h < 15) return L < 40 ? 'แดงเข้ม' : 'ชมพู';
+  if (h < 50) return L > 64 ? 'โอรส' : 'แดง';
+  if (h < 80) return L < 52 ? 'น้ำตาล' : C < 32 ? 'เบจ' : 'ส้ม';
+  if (h < 112) return C < 30 ? (L < 55 ? 'น้ำตาล' : 'ครีม') : 'เหลือง';
+  if (h < 168) return 'เขียว';
+  if (h < 205) return 'เขียวมิ้นต์';
+  if (h < 262) return 'ฟ้า';
+  if (h < 305) return L < 28 ? 'กรมท่า' : 'น้ำเงิน';
+  if (h < 325) return L > 60 ? 'ลาเวนเดอร์' : 'ม่วง';
+  return 'ม่วงชมพู';
+}
+function analyzeColor(s){
+  const key = `${s.img._uid}|${s.zoom}|${s.ox}|${s.oy}`;
+  if (s._col && s._col.key === key) return s._col;
+  const W = 72, H = Math.round(72 / A);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  drawSlot(g, s, 0, 0, W, H, 0);
+  const d = g.getImageData(0, 0, W, H).data, n = W * H;
+  const P = new Float32Array(n * 3), Wt = new Float32Array(n);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = y * W + x, lab = rgb2lab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+    P[i * 3] = lab[0]; P[i * 3 + 1] = lab[1]; P[i * 3 + 2] = lab[2];
+    const dx = (x + .5) / W - .5, dy = (y + .5) / H - .5;
+    Wt[i] = 0.35 + Math.exp(-(dx * dx / 0.16 + dy * dy / 0.2));       // เน้นกลางภาพ (ตัวแบบ)
+  }
+  const pal = kmeans(P, Wt, 5);
+  let tw = 0, mL = 0, ma = 0, mb = 0, mC = 0;
+  for (let i = 0; i < n; i++){ const w = Wt[i]; tw += w; mL += P[i * 3] * w; ma += P[i * 3 + 1] * w; mb += P[i * 3 + 2] * w; mC += Math.hypot(P[i * 3 + 1], P[i * 3 + 2]) * w; }
+  mL /= tw; ma /= tw; mb /= tw; mC /= tw;
+  let vL = 0; for (let i = 0; i < n; i++) vL += Wt[i] * (P[i * 3] - mL) ** 2; vL = Math.sqrt(vL / tw);
+  let best = null, bs = 0;
+  pal.forEach(p => { const C = Math.hypot(p.lab[1], p.lab[2]); const sc = p.w * Math.max(0, C - 10); if (sc > bs){ bs = sc; best = p; } });
+  const chromatic = !!best && Math.hypot(best.lab[1], best.lab[2]) >= 16 && best.w >= 0.08;
+  const hue = chromatic ? (Math.atan2(best.lab[2], best.lab[1]) * 180 / Math.PI + 360) % 360 : null;
+  const mean = [mL, ma, mb];
+  return s._col = { key, pal, mean, L: mL, C: mC, hue, name: colorName(chromatic ? best.lab : [mL, 0, 0]), vib: mC + vL * 0.35 };
+}
+/* ระยะห่างของ "ชุดสี" สองรูป (เทียบสีหลักทุกสี ไม่ใช่แค่สีเฉลี่ย) */
+function palDist(A1, B1){
+  const half = (P, Q) => P.pal.reduce((s, p) => s + p.w * Math.min(...Q.pal.map(q => de2000(p.lab, q.lab))), 0);
+  return 0.7 * (half(A1, B1) + half(B1, A1)) / 2 + 0.3 * de2000(A1.mean, B1.mean);
+}
+/* ----- TSP: หาลำดับที่รูปข้างเคียงต่างกันน้อยที่สุด ----- */
+function tourCost(t, D){ let c = 0; for (let i = 0; i < t.length; i++) c += D[t[i]][t[(i + 1) % t.length]]; return c; }
+function improveTour(t, D){
+  const n = t.length;
+  for (let pass = 0; pass < 60; pass++){
+    let imp = false;
+    for (let i = 0; i < n - 1; i++) for (let j = i + 2; j < n; j++){
+      if (i === 0 && j === n - 1) continue;
+      const a = t[i], b = t[i + 1], c = t[j], e = t[(j + 1) % n];
+      if (D[a][c] + D[b][e] < D[a][b] + D[c][e] - 1e-9){
+        for (let x = i + 1, y = j; x < y; x++, y--) [t[x], t[y]] = [t[y], t[x]];
+        imp = true;
+      }
+    }
+    for (let L = 1; L <= 3 && n > L + 2; L++) for (let i = 0; i + L <= n; i++){
+      const prev = t[(i - 1 + n) % n], first = t[i], last = t[i + L - 1], next = t[(i + L) % n];
+      const gain0 = D[prev][first] + D[last][next] - D[prev][next];
+      const r = t.slice(0, i).concat(t.slice(i + L)), seg = t.slice(i, i + L);
+      let best = null, bg = 1e-9;
+      for (let j = 0; j < r.length; j++){
+        const a = r[j], b = r[(j + 1) % r.length]; if (a === prev && b === next) continue;
+        const g1 = gain0 - (D[a][first] + D[last][b] - D[a][b]);
+        const g2 = gain0 - (D[a][last] + D[first][b] - D[a][b]);
+        if (g1 > bg){ bg = g1; best = [j, false]; }
+        if (g2 > bg){ bg = g2; best = [j, true]; }
+      }
+      if (best){ r.splice(best[0] + 1, 0, ...(best[1] ? seg.reverse() : seg)); t.splice(0, n, ...r); imp = true; }
+    }
+    if (!imp) break;
+  }
+  return t;
+}
+function bestTour(D){
+  const n = D.length; if (n < 4) return [...Array(n).keys()];
+  let best = null, bc = Infinity;
+  for (let s = 0; s < n; s++){
+    const used = new Uint8Array(n), t = [s]; used[s] = 1;
+    while (t.length < n){ const l = t[t.length - 1]; let b = -1, bd = Infinity; for (let j = 0; j < n; j++) if (!used[j] && D[l][j] < bd){ bd = D[l][j]; b = j; } t.push(b); used[b] = 1; }
+    improveTour(t, D);
+    const c = tourCost(t, D); if (c < bc){ bc = c; best = t; }
+  }
+  return best;
+}
+/* วงรอบข้อมือ: ตัดตรงรอยต่อที่ต่างกันมากที่สุดเพื่อทำเป็นภาพเส้นตรง */
+function cycleOrder(D){
+  const t = bestTour(D), n = t.length; if (n < 3) return t;
+  let mi = 0, mv = -1; for (let i = 0; i < n; i++){ const e = D[t[i]][t[(i + 1) % n]]; if (e > mv){ mv = e; mi = i; } }
+  return t.slice(mi + 1).concat(t.slice(0, mi + 1));
+}
+/* เส้นทางเปิด (ไม่วนกลับ) ใช้จุดสมมุติระยะ 0 */
+function pathOrder(D){
+  const n = D.length; if (n < 3) return [...Array(n).keys()];
+  const E = D.map(r => [...r, 0]); E.push(new Array(n + 1).fill(0));
+  const t = bestTour(E), k = t.indexOf(n);
+  return t.slice(k + 1).concat(t.slice(0, k));
+}
+const matrix = (items, f) => items.map((a, i) => items.map((b, j) => i === j ? 0 : f(a, b)));
+const median = arr => { const s = arr.filter(v => v > 0).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : 1; };
+
+/* ----- โมเดล AI (MediaPipe) ----- */
+const MP = {
+  base: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+  face: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
+  obj: 'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite',
+  emb: 'https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite'
+};
+const PETS = new Set(['cat', 'dog', 'bird', 'horse', 'sheep', 'cow', 'teddy bear', 'elephant', 'bear', 'zebra', 'giraffe']);
+let modelsP = null;
+function loadModels(){
+  return modelsP || (modelsP = (async () => {
+    const v = await import(MP.base + '/vision_bundle.mjs');
+    const fs = await v.FilesetResolver.forVisionTasks(MP.base + '/wasm');
+    const [face, obj, emb] = await Promise.allSettled([
+      v.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: MP.face }, runningMode: 'IMAGE', minDetectionConfidence: 0.5 }),
+      v.ObjectDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: MP.obj }, runningMode: 'IMAGE', scoreThreshold: 0.3, maxResults: 20 }),
+      v.ImageEmbedder.createFromOptions(fs, { baseOptions: { modelAssetPath: MP.emb }, runningMode: 'IMAGE', l2Normalize: true })
+    ]);
+    const M = { face: face.value || null, obj: obj.value || null, emb: emb.value || null };
+    if (!M.face && !M.obj) throw new Error('no models');
+    return M;
+  })().catch(e => { modelsP = null; throw e; }));
+}
+function unionBox(bs){
+  const x0 = Math.min(...bs.map(b => b.originX)), y0 = Math.min(...bs.map(b => b.originY));
+  const x1 = Math.max(...bs.map(b => b.originX + b.width)), y1 = Math.max(...bs.map(b => b.originY + b.height));
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+function analyzeContent(s, M){
+  if (s.img._ai) return s.img._ai;
+  const c = toSource(s.img, 640), sc = s.img.width / c.width, area = c.width * c.height;
+  let faces = [], dets = [], emb = null;
+  if (M.face) try { faces = M.face.detect(c).detections.map(d => d.boundingBox).filter(b => b && b.width * b.height > area * 0.0015); } catch(e){}
+  if (M.obj) try { dets = M.obj.detect(c).detections; } catch(e){}
+  if (M.emb) try { emb = M.emb.embed(c).embeddings[0].floatEmbedding; } catch(e){}
+  const top = d => d.categories[0] || { categoryName: '', score: 0 };
+  const persons = dets.filter(d => top(d).categoryName === 'person' && top(d).score >= 0.45 && d.boundingBox.width * d.boundingBox.height >= area * 0.012);
+  const pets = dets.filter(d => PETS.has(top(d).categoryName) && top(d).score >= 0.4);
+  const people = Math.max(faces.length, persons.length);
+  let box = null;
+  if (faces.length){
+    const u = unionBox(faces), fh = faces.reduce((t, b) => t + b.height, 0) / faces.length;
+    box = { x: u.x - fh * 0.55, y: u.y - fh * 0.75, w: u.w + fh * 1.1, h: u.h + fh * 1.45 };
+  } else if (persons.length){
+    const u = unionBox(persons.map(d => d.boundingBox));
+    box = { x: u.x, y: u.y, w: u.w, h: Math.min(u.h, Math.max(u.w * 0.9, u.h * 0.45)) };
+  } else if (pets.length){
+    box = unionBox(pets.map(d => d.boundingBox));
+  }
+  if (box){
+    box.x = Math.max(0, box.x); box.y = Math.max(0, box.y);
+    box.w = Math.min(c.width - box.x, box.w); box.h = Math.min(c.height - box.y, box.h);
+    box = { x: box.x * sc, y: box.y * sc, w: box.w * sc, h: box.h * sc };
+  }
+  const kind = people === 1 ? 'single' : people === 2 ? 'pair' : people >= 3 ? 'group' : pets.length ? 'pet' : 'other';
+  return s.img._ai = { people, pets: pets.length, kind, box, emb };
+}
+/* จัดกรอบอัตโนมัติ: เลื่อน/ซูมให้ใบหน้าหรือตัวแบบอยู่กลางชาร์ม */
+function proposeCrop(s, ai){
+  if (!ai || !ai.box || ai.box.w < 2 || ai.box.h < 2) return null;
+  const b = ai.box, w = s.img.width, h = s.img.height;
+  const k0 = Math.max(A / w, 1 / h);
+  const kFit = Math.min(0.86 / b.h, 0.9 * A / b.w);
+  const zoom = clamp(kFit / k0, 1, 2.6), k = k0 * zoom;
+  const fx = b.x + b.w / 2, fy = b.y + b.h / 2;
+  const m = maxOff({ img: s.img, zoom });
+  return { zoom, ox: clamp((w / 2 - fx) * k / A, -m.mx, m.mx), oy: clamp((h / 2 - fy) * k, -m.my, m.my) };
+}
+const KINDS = [['single', '👤 คนเดี่ยว', 'เดี่ยว'], ['pair', '👫 คู่', 'คู่'], ['group', '👨‍👩‍👧 กลุ่ม', 'กลุ่ม'], ['pet', '🐾 สัตว์เลี้ยง', 'สัตว์'], ['other', '🏞 วิว / สิ่งของ', 'วิว']];
+
+function orderItems(mode, items, content){
+  const DC = matrix(items, (a, b) => palDist(a.col, b.col));
+  if (mode === 'harmony') return { list: cycleOrder(DC).map(i => items[i]) };
+  if (mode === 'rainbow'){
+    const rot = h => (h - 12 + 360) % 360;
+    const ch = items.filter(it => it.col.hue != null).sort((a, b) => rot(a.col.hue) - rot(b.col.hue) || b.col.L - a.col.L);
+    const ne = items.filter(it => it.col.hue == null).sort((a, b) => b.col.L - a.col.L);
+    return { list: ch.concat(ne) };
+  }
+  if (mode === 'light') return { list: items.slice().sort((a, b) => b.col.L - a.col.L) };
+  if (mode === 'center'){
+    const selS = selected !== null ? slots[selected] : null;
+    let hi = items.findIndex(it => it.s === selS);
+    if (hi < 0) items.forEach((it, i) => { if (hi < 0 || it.col.vib > items[hi].col.vib) hi = i; });
+    const rest = items.map((it, i) => i).filter(i => i !== hi).sort((a, b) => DC[hi][a] - DC[hi][b]);
+    const arr = [items[hi]]; rest.forEach((i, k) => k % 2 ? arr.unshift(items[i]) : arr.push(items[i]));
+    return { list: arr, hero: items[hi] };
+  }
+  /* content */
+  if (!content) return { list: cycleOrder(DC).map(i => items[i]), note: 'โหลดโมเดล AI ไม่ได้ จึงจัดตามโทนสีแทน' };
+  const hasEmb = items.every(it => it.s.img._ai.emb);
+  const DE = hasEmb ? matrix(items, (a, b) => { const x = a.s.img._ai.emb, y = b.s.img._ai.emb; let d = 0; for (let i = 0; i < x.length; i++) d += x[i] * y[i]; return Math.max(0, 1 - d); }) : null;
+  const mc = median(DC.flat()), me = DE ? median(DE.flat()) : 1;
+  const DD = DC.map((r, i) => r.map((v, j) => DE ? 0.55 * v / mc + 0.45 * DE[i][j] / me : v / mc));
+  const list = [], groups = [];
+  KINDS.forEach(([k, label]) => {
+    const idx = items.map((it, i) => i).filter(i => items[i].s.img._ai.kind === k);
+    if (!idx.length) return;
+    let ord = pathOrder(idx.map(a => idx.map(b => DD[a][b]))).map(j => idx[j]);
+    if (list.length){
+      const p = items.indexOf(list[list.length - 1]);
+      if (DD[p][ord[ord.length - 1]] < DD[p][ord[0]]) ord.reverse();
+    }
+    groups.push({ label, start: list.length, len: ord.length });
+    ord.forEach(i => list.push(items[i]));
+  });
+  return { list, groups };
+}
+
+let aiState = null, aiBusy = false;
+const nextFrame = () => new Promise(r => setTimeout(r, 0));
+async function runAI(mode){
+  if (aiBusy) return;
+  const st = h => $('#aiStatus').innerHTML = h;
+  document.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  const pos = [...Array(count).keys()].filter(i => !(slots[i] && (slots[i].locked || !slots[i].img)) && !hasChain(slots[i]) && !hasChain(slots[i - 1]));   // ชาร์มเปล่า/ชาร์มพิเศษอยู่ที่เดิม
+  const items = pos.map(i => slots[i]).filter(Boolean).map(s => ({ s }));
+  if (items.length < 2){ st('ต้องมีรูปที่ยังไม่ล็อกอย่างน้อย 2 รูป'); return; }
+  aiBusy = true; $('#aiApply').disabled = true;
+  document.querySelectorAll('.mode').forEach(b => b.disabled = true);
+  try {
+    const wantCrop = $('#aiCrop').checked, needContent = mode === 'content' || wantCrop;
+    let content = false, note = '';
+    if (needContent){
+      try {
+        st('<span class="spin"></span>กำลังโหลดโมเดล AI (ครั้งแรกอาจใช้เวลาสักครู่)…');
+        const M = await loadModels();
+        for (let k = 0; k < items.length; k++){
+          if (!items[k].s.img._ai){ st(`<span class="spin"></span>AI กำลังดูรูปที่ ${k + 1}/${items.length}…`); await nextFrame(); }
+          analyzeContent(items[k].s, M);
+        }
+        content = true;
+      } catch(e){ note = 'โหลดโมเดล AI ไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ต) จึงใช้การวิเคราะห์สีอย่างเดียว'; }
+    }
+    const crops = new Map();
+    if (wantCrop && content) items.forEach(it => { const p = proposeCrop(it.s, it.s.img._ai); if (p) crops.set(it.s, p); });
+    st('<span class="spin"></span>กำลังวิเคราะห์โทนสี…'); await nextFrame();
+    items.forEach(it => { const p = crops.get(it.s); it.view = p ? Object.assign({}, it.s, p) : it.s; it.col = analyzeColor(it.view); });
+    const res = orderItems(mode, items, content);
+    aiState = { mode, pos, list: res.list, crops, groups: res.groups || null, content };
+    renderAIPreview(res);
+    const msgs = [note || res.note, crops.size ? `จัดกรอบใบหน้าให้ ${crops.size} รูป` : ''].filter(Boolean);
+    st('ตัวอย่างลำดับใหม่ด้านล่าง ถ้าชอบกด “ใช้การจัดเรียงนี้” ' + (msgs.length ? '• ' + msgs.join(' • ') : ''));
+    $('#aiApply').disabled = false;
+  } catch(e){ console.error(e); st('เกิดข้อผิดพลาด ลองใหม่อีกครั้ง'); }
+  finally { aiBusy = false; document.querySelectorAll('.mode').forEach(b => b.disabled = false); }
+}
+function renderAIPreview(res){
+  const box = $('#aiPreview'); box.innerHTML = '';
+  const S = aiState, kindLabel = k => (KINDS.find(x => x[0] === k) || [])[2] || '';
+  S.list.forEach((it, k) => {
+    const g = S.groups && S.groups.find(g => g.start === k);
+    if (g){ const h = document.createElement('div'); h.className = 'ai-group'; h.textContent = `${g.label} (${g.len})`; box.appendChild(h); }
+    const d = document.createElement('div'); d.className = 'ai-it';
+    const c = document.createElement('canvas'); c.width = 180; c.height = 162;
+    drawLink(c.getContext('2d'), it.view, 0, 0, 180); d.appendChild(c);
+    const pal = document.createElement('div'); pal.className = 'pal';
+    it.col.pal.slice(0, 5).forEach(p => { const i = document.createElement('i'); i.style.width = (p.w * 100) + '%'; i.style.background = lab2rgb(...p.lab); pal.appendChild(i); });
+    d.appendChild(pal);
+    const tags = [it.col.name];
+    if (S.content && it.s.img._ai) tags.unshift(kindLabel(it.s.img._ai.kind));
+    if (res.hero === it) tags.unshift('⭐ จุดเด่น');
+    const t = document.createElement('div'); t.innerHTML = `<em>ช่อง ${S.pos[k] + 1}</em><br>${tags.join(' · ')}`;
+    d.appendChild(t); box.appendChild(d);
+  });
+}
+$('#aiModes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (b) runAI(b.dataset.mode); });
+$('#aiCrop').onchange = () => { if (aiState) runAI(aiState.mode); };
+$('#aiApply').onclick = () => {
+  const S = aiState; if (!S) return;
+  undoSnapshot = { slots: slots.slice(), crops: slots.map(s => s && s.img && { zoom: s.zoom, ox: s.ox, oy: s.oy }), count };
+  S.crops.forEach((p, s) => Object.assign(s, p));
+  const ns = slots.slice(); S.pos.forEach(i => ns[i] = null);
+  S.list.forEach((it, k) => ns[S.pos[k]] = it.s);
+  slots = ns; selected = null; swapFrom = null; render();
+  $('#undoAi').hidden = false; $('#aiModal').classList.remove('open');
+  toast('จัดเรียงให้แล้ว ✨ หมุนดูแบบ 3D ได้ด้านล่าง');
+};
+$('#aiBtn').onclick = () => {
+  if (slots.filter(isPhoto).length < 2){ toast('ต้องมีรูปอย่างน้อย 2 รูปก่อน'); return; }
+  aiState = null; $('#aiPreview').innerHTML = ''; $('#aiApply').disabled = true;
+  document.querySelectorAll('.mode').forEach(b => b.classList.remove('on'));
+  $('#aiStatus').textContent = 'เลือกรูปแบบการจัดเรียงด้านบน';
+  $('#aiModal').classList.add('open');
+};
+$('#aiClose').onclick = () => $('#aiModal').classList.remove('open');
+$('#undoAi').onclick = () => {
+  if (!undoSnapshot) return;
+  const u = undoSnapshot;
+  u.slots.forEach((s, i) => { if (s && u.crops[i]) Object.assign(s, u.crops[i]); });
+  slots = u.slots; count = u.count; undoSnapshot = null; selected = null; swapFrom = null;
+  $('#undoAi').hidden = true; render(); toast('ย้อนกลับแล้ว');
+};
+
+/* ---------- เทมเพลต ---------- */
+const svg = (bg, body) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" fill="${bg}"/><g transform="translate(120 0)">${body}</g></svg>`);
+const GEN = 'ทั่วไป';
+const BLANK = 'ชาร์มเปล่า';
+const BUILTIN = [
+  ...Object.entries(METALS).map(([k, m]) => ({ id: 'm-' + k, name: m.name, cat: BLANK, metal: k }))
+];
+let fileTemplates = [];
+let tplCat = 'ทั้งหมด';
+const tplCache = {};
+const KIND_CAT = { charm: 'ชาร์มอื่นๆ', dangle: 'ตัวห้อย' };
+const catOf = t => (t.cat && String(t.cat).trim()) || KIND_CAT[t.kind] || GEN;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const tplImgs = {};
+function tplImage(t){
+  const k = t.id + ':' + t.src.length;
+  return tplImgs[k] || (tplImgs[k] = loadImage(t.src));
+}
+/* ภาพตัวอย่างของชาร์มอื่นๆ/ชาร์มห้อย (วาดลงแคนวาสเมื่อรูปโหลดเสร็จ) */
+const lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ lazyIO.unobserve(e.target); if (e.target._draw) e.target._draw(); }
+}), { rootMargin: '400px' }) : null;
+function itemThumb(t, W, H){
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  c._draw = () => tplImage(t).then(im => {
+    const g = c.getContext('2d');
+    if (t.kind === 'charm'){ const w = Math.min(W, H / 0.9); drawLink(g, { kind: 'charm', pic: im, link: t.link || 'silver' }, (W - w) / 2, (H - w * 0.9) / 2, w); }
+    else drawDangleScene(g, W, H, { img: im, span: t.span === 2 ? 2 : 1, size: +t.size || 11 });
+  }).catch(() => {});
+  if (lazyIO) lazyIO.observe(c); else c._draw();
+  return c;
+}
+function renderTemplates(){
+  const all = [...BUILTIN, ...fileTemplates];
+  const cats = ['ทั้งหมด', ...new Set(all.map(catOf))];
+  if (!cats.includes(tplCat)) tplCat = 'ทั้งหมด';
+  const tabs = $('#tplTabs'); tabs.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tab' + (c === tplCat ? ' on' : ''); b.textContent = c;
+    b.onclick = () => { tplCat = c; renderTemplates(); }; tabs.appendChild(b);
+  });
+  const g = $('#tplGrid'); g.innerHTML = '';
+  all.filter(t => tplCat === 'ทั้งหมด' || catOf(t) === tplCat).forEach(t => {
+    const b = document.createElement('button'); b.className = 'tpl'; b.type = 'button';
+    let im;
+    if (t.kind){ im = itemThumb(t, 280, t.kind === 'charm' ? 252 : 300); im.className = 'titem'; }
+    else if (t.metal){ im = document.createElement('canvas'); im.width = 280; im.height = 252; im.className = 'tlink'; drawLink(im.getContext('2d'), { blank: true, metal: t.metal }, 0, 0, 280); }
+    else { im = document.createElement('img'); im.src = t.src; im.alt = t.name; im.loading = 'lazy'; }
+    const sp = document.createElement('span'); sp.textContent = t.metal && !t.kind ? `${BLANK} · ${t.name}` : t.name;
+    b.append(im, sp);
+    if (t.kind && +t.price){ const pr = document.createElement('span'); pr.className = 'price'; pr.textContent = '฿' + (+t.price); b.append(pr); } b.onclick = () => applyTemplate(t); g.appendChild(b);
+  });
+}
+async function applyTemplate(t){
+  if (t.kind){
+    let im; try { im = await tplImage(t); } catch(e){ toast('โหลดชาร์มไม่สำเร็จ'); return; }
+    if (t.kind === 'charm'){
+      const idx = selected !== null ? selected : slots.findIndex(s => !s);
+      if (idx < 0){ toast('ช่องเต็มแล้ว กรุณาเลือกช่องที่ต้องการแทนที่'); return; }
+      putSlot(idx, { kind: 'charm', tid: t.id, src: t.src, link: t.link || 'silver', name: t.name || '', price: +t.price || 0, pic: im });
+      render(); toast(`ใส่ชาร์ม${t.name ? ' "' + t.name + '"' : ''} ที่ช่อง ${idx + 1}`); return;
+    }
+    /* ตัวห้อย: แขวนใต้ชาร์มช่องที่เลือก (ไม่ได้เลือก = ช่องว่างถัดไป เป็นข้อต่อเงินเปล่า) */
+    const span = t.span === 2 ? 2 : 1;
+    let i = selected;
+    if (i === null) i = span === 2 ? [...Array(count - 1).keys()].find(k => !slots[k] && !slots[k + 1]) : slots.findIndex(s => !s);
+    if (i === undefined || i < 0){ toast('เลือกช่องชาร์มที่จะแขวนตัวห้อยก่อน แล้วกดตัวห้อยอีกครั้ง'); return; }
+    if (span === 2) i = Math.min(i, count - 2);
+    if (!slots[i]) slots[i] = { blank: true, metal: 'silver', auto: true };
+    if (span === 2 && !slots[i + 1]) slots[i + 1] = { blank: true, metal: 'silver', auto: true };
+    if (hasChain(slots[i - 1])) dropPendOf(i - 1);
+    slots[i].pend = { tid: t.id, img: im, span, size: +t.size || 11, name: t.name || '', price: +t.price || 0 };
+    render(); toast(`แขวนตัวห้อยที่ช่อง ${i + 1}${span === 2 ? '–' + (i + 2) : ''} ✨`); return;
+  }
+  const idx = selected !== null ? selected : slots.findIndex(s => !s);
+  if (idx < 0){ toast('ช่องเต็มแล้ว กรุณาเลือกช่องที่ต้องการแทนที่'); return; }
+  if (t.metal){
+    putSlot(idx, { blank: true, metal: t.metal });
+    render(); toast(`ใส่ชาร์มเปล่าสี${t.name} ที่ช่อง ${idx + 1}`); return;
+  }
+  try {
+    if (!tplCache[t.id]) tplCache[t.id] = toSource(await loadImage(t.src), 900);
+    putSlot(idx, { img: tplCache[t.id], zoom: 1, ox: 0, oy: 0 });
+    render(); toast(`ใส่เทมเพลต${t.name ? ' "' + t.name + '"' : ''} ที่ช่อง ${idx + 1}`);
+  } catch(e){ toast('โหลดเทมเพลตไม่สำเร็จ'); }
+}
+async function loadTemplatesFile(){
+  try {
+    const r = await fetch('templates.json?v=' + Date.now(), { cache: 'no-store' });
+    if (r.ok){ const j = await r.json(); if (Array.isArray(j)) fileTemplates = j.filter(t => t && t.id && t.src); }
+  } catch(e){ /* ไม่มีไฟล์ก็ข้ามไป */ }
+  renderTemplates();
+  adminInit();
+}
+
+/* ---------- หลังบ้าน ---------- */
+let adminList = [], admDirty = false, admDeleted = [];
+const DRAFT_KEY = 'memocharm_admin_draft';
+/* เก็บรายการที่ยังไม่ขึ้นเว็บไว้ใน IndexedDB (จุได้หลายร้อย MB ต่างจาก localStorage ที่จุแค่ ~5 MB) */
+let idbP = null;
+function idb(){
+  return idbP || (idbP = new Promise((res, rej) => {
+    const r = indexedDB.open('memocharm', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+}
+async function idbGet(k){ const db = await idb(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function idbSet(k, v){ const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = t.onabort = () => rej(t.error); }); }
+async function adminInit(){
+  let d = null;
+  try { d = await idbGet(DRAFT_KEY); } catch(e){}
+  if (!d && !fileTemplates.length){   // ย้ายข้อมูลจากระบบเก็บแบบเก่า (เฉพาะตอนที่บนเว็บยังไม่มีเทมเพลต)
+    try { const old = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (Array.isArray(old) && old.length) d = { list: old, dirty: true }; } catch(e){}
+  }
+  try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(DRAFT_KEY + '_saved'); } catch(e){}
+  if (d && d.dirty && Array.isArray(d.list)){
+    adminList = d.list; admDeleted = d.deleted || []; admDirty = true;
+    /* เทมเพลตที่อยู่บนเว็บแต่ไม่อยู่ในรายการ (และไม่ได้ตั้งใจลบ) → รวมกลับเข้ามา ป้องกันหาย */
+    const have = new Set(adminList.map(t => t.id)), del = new Set(admDeleted);
+    fileTemplates.forEach(t => { if (!have.has(t.id) && !del.has(t.id)) adminList.push({ ...t }); });
+  } else { adminList = fileTemplates.map(t => ({ ...t })); admDeleted = []; admDirty = false; }
+  /* สำรองในเครื่อง: ถ้าเทมเพลตที่เคยขึ้นเว็บแล้วหายไปจากเว็บ (เช่น อัปโฟลเดอร์ทับโดยไม่มี templates.json) ให้กู้คืนได้ */
+  const box = $('#admRestore');
+  if (box){
+    const have = new Set(adminList.map(t => t.id));
+    const lost = d && Array.isArray(d.list) ? d.list.filter(t => t && t.id && t.src && !have.has(t.id)) : [];
+    box.hidden = !lost.length;
+    if (lost.length){
+      box.innerHTML = `⚠️ พบเทมเพลต <b>${lost.length}</b> อันในเครื่องนี้ที่ไม่มีบนเว็บแล้ว <button class="btn sm" id="admRestoreBtn">กู้คืน</button>`;
+      $('#admRestoreBtn').onclick = () => { adminList.push(...lost); saveDraft(); renderAdmin(); box.hidden = true; toast(`กู้คืน ${lost.length} อันแล้ว — กด 💾 บันทึกขึ้นเว็บ`); };
+    }
+  }
+  renderAdmin();
+}
+function saveDraft(dirty = true){
+  admDirty = dirty;
+  if (!dirty) admDeleted = [];
+  idbSet(DRAFT_KEY, { list: adminList, deleted: admDeleted, dirty, ts: Date.now() })
+    .catch(() => alert('⚠️ เก็บเทมเพลตไว้ในเครื่องไม่สำเร็จ — กด 💾 บันทึกขึ้นเว็บตอนนี้เลย และอย่าเพิ่งปิดหน้านี้'));
+  const el = $('#admDirty'); if (el) el.textContent = admDirty ? '• ยังไม่ได้บันทึกขึ้นเว็บ' : '';
+}
+function renderAdmin(){
+  const box = $('#admList'); box.innerHTML = '';
+  if (!adminList.length) box.innerHTML = '<p class="sub">ยังไม่มีเทมเพลตที่ร้านเพิ่มเอง</p>';
+  adminList.forEach((t, i) => {
+    const row = document.createElement('div'); row.className = 'adm-item';
+    let im; if (t.kind) im = itemThumb(t, 168, t.kind === 'charm' ? 151 : 180); else { im = document.createElement('img'); im.loading = 'lazy'; im.src = t.src; }
+    const inp = document.createElement('input'); inp.type = 'text'; inp.value = t.name; inp.placeholder = 'ชื่อ';
+    inp.onchange = () => { t.name = inp.value.trim(); saveDraft(); };
+    const cat = document.createElement('input'); cat.type = 'text'; cat.value = t.cat || ''; cat.placeholder = 'หมวดหมู่'; cat.setAttribute('list', 'catList');
+    cat.onchange = () => { t.cat = cat.value.trim(); saveDraft(); renderCatList(); };
+    const del = document.createElement('button'); del.className = 'btn dark sm'; del.textContent = 'ลบ';
+    del.onclick = () => { if (confirm('ลบเทมเพลตนี้?')){ admDeleted.push(t.id); adminList.splice(i, 1); saveDraft(); renderAdmin(); } };
+    const crop = document.createElement('button'); crop.className = 'btn dark sm'; crop.textContent = '✂️ ครอป';
+    crop.onclick = async () => {
+      try {
+        const o = { img: toSource(await loadImage(t.src), 1600), zoom: 1, ox: 0, oy: 0 };
+        openCropFor(o, `ครอปเทมเพลต "${t.name}"`, done => { t.src = cropToTemplate(done); delete tplCache[t.id]; saveDraft(); renderAdmin(); });
+      } catch(e){ toast('เปิดรูปไม่สำเร็จ'); }
+    };
+    if (t.kind){
+      const badge = document.createElement('span'); badge.className = 'adm-badge'; badge.textContent = t.kind === 'charm' ? '⭐ ชาร์มอื่นๆ' : (t.span === 2 ? '🎀 ตัวห้อยโซ่ 2 ข้อ' : '🎀 ตัวห้อย');
+      const pr = document.createElement('input'); pr.type = 'number'; pr.inputMode = 'numeric'; pr.min = 0; pr.className = 'price-in'; pr.placeholder = 'ราคา ฿'; pr.value = t.price || '';
+      pr.onchange = () => { t.price = +pr.value || 0; saveDraft(); };
+      crop.textContent = '✏️ แก้ไข';
+      crop.onclick = async () => {
+        try {
+          const src = toSource(await loadImage(t.src), 1400);
+          openItemEditor(newItem(t.kind, src, { bg: false, link: t.link, span: t.span, size: t.size, full: true }), done => {
+            t.src = encItem(done); t.link = done.link; if (t.kind === 'dangle'){ t.span = done.span; t.size = done.size; }
+            saveDraft(); renderAdmin();
+          });
+        } catch(e){ toast('เปิดรูปไม่สำเร็จ'); }
+      };
+      row.append(im, badge, inp, pr, cat, crop, del);
+    } else row.append(im, inp, cat, crop, del);
+    box.appendChild(row);
+  });
+  renderCatList();
+  const kb = Math.round(JSON.stringify(adminList).length / 1024);
+  $('#admSize').textContent = `ขนาดไฟล์ประมาณ ${kb} KB`;
+  $('#admCount').textContent = adminList.length;
+  $('#admDirty').textContent = admDirty ? '• ยังไม่ได้บันทึกขึ้นเว็บ' : '';
+}
+function renderCatList(){
+  const dl = $('#catList'); dl.innerHTML = '';
+  [...new Set([GEN, ...adminList.map(t => (t.cat || '').trim()).filter(Boolean)])].forEach(c => { const o = document.createElement('option'); o.value = c; dl.appendChild(o); });
+}
+/* รูปที่ครอปแล้ว → ข้อมูลรูปสำหรับ templates.json */
+function cropToTemplate(o){
+  const H = 288, W = Math.round(H * A), c = document.createElement('canvas'); c.width = W; c.height = H;
+  drawSlot(c.getContext('2d'), o, 0, 0, W, H, 0);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+/* ----- คิวรูปที่รอเพิ่ม (เลือกได้ทีละหลายรูป) ----- */
+let admQueue = [];
+function renderQueue(){
+  const box = $('#admQueue'); box.innerHTML = '';
+  admQueue.forEach((q, i) => {
+    if (q.kind !== 'photo'){ box.appendChild(queueItemCard(q, i)); return; }
+    const d = document.createElement('div'); d.className = 'adm-qi';
+    const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 / A);
+    drawSlot(c.getContext('2d'), q, 0, 0, c.width, c.height, 0);
+    const edit = () => openCropFor(q, `ครอป/ตัดแต่ง (รูปที่ ${i + 1})`, renderQueue);
+    c.onclick = edit;
+    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'ชื่อ (ไม่ใส่ก็ได้)'; inp.value = q.name;
+    inp.oninput = () => q.name = inp.value;
+    const r = document.createElement('div'); r.className = 'row'; r.style.gap = '6px';
+    const cb = document.createElement('button'); cb.className = 'btn dark sm'; cb.textContent = '✂️ ครอป'; cb.onclick = edit;
+    const xb = document.createElement('button'); xb.className = 'btn dark sm'; xb.textContent = '✕'; xb.setAttribute('aria-label', 'เอาออก');
+    xb.onclick = () => { admQueue.splice(i, 1); renderQueue(); };
+    r.append(cb, xb); d.append(c, inp, r); box.appendChild(d);
+  });
+  $('#admQN').textContent = admQueue.length;
+  $('#admAdd').textContent = `+ เพิ่มทั้งหมด (${admQueue.length})`;
+  $('#admQueueBox').hidden = !admQueue.length;
+}
+const niceName = f => { const n = f.name.replace(/\.[^.]+$/, ''); return /^(img|image|dsc|photo|screenshot|ภาพ)?[\s_-]*\d+$/i.test(n) || /^[0-9a-f-]{16,}$/i.test(n) ? '' : n; };
+$('#admPick').onclick = $('#admPickMore').onclick = () => $('#admFile').click();
+$('#admFile').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
+  let bad = 0;
+  for (const f of fs){
+    const url = URL.createObjectURL(f);
+    try {
+      if (admKind === 'photo') admQueue.push({ kind: 'photo', img: toSource(await loadImage(url), 1200), zoom: 1, ox: 0, oy: 0, name: niceName(f) });
+      else { const q = newItem(admKind, toSource(await loadImage(url), 1400), {}); q.name = niceName(f); admQueue.push(q); }
+    }
+    catch(err){ bad++; } finally { URL.revokeObjectURL(url); }
+  }
+  renderQueue();
+  toast(`เลือกแล้ว ${fs.length - bad} รูป` + (bad ? ` (อ่านไม่ได้ ${bad} รูป)` : ''));
+};
+/* =========================================================
+   ชาร์มอื่นๆ / ชาร์มห้อย : ครอปแบบอิสระ + ลบพื้นหลัง + ตั้งค่า
+   ========================================================= */
+let admKind = 'photo';
+const KIND_HELP = {
+  photo: 'เทมเพลตรูปสำหรับพิมพ์ลงหน้าชาร์ม (ครอปเป็นกรอบหน้าชาร์ม)',
+  charm: '⭐ ชาร์มสำเร็จรูป เช่น ลูก 8 หยินหยาง ตาปีศาจ — เลือกรูปสินค้า (หลายรูปได้) แล้วกด ✏️ เพื่อครอปให้พอดีตัวข้อต่อ ใส่ราคาได้',
+  dangle: '🎀 ตัวห้อย — ครอป <b>เฉพาะตัวห้อย ไม่ต้องมีข้อต่อ</b> ระบบลบพื้นขาว ใส่ห่วง และแขวนใต้ชาร์มให้เอง ลูกค้าเลือกได้ว่าจะแขวนใต้ชาร์มช่องไหน • แบบโซ่ 2 ข้อ เลือก “2 ข้อ” ระบบปรับขนาดให้ห่วงซ้าย-ขวาตรงกับ 2 ข้อเอง'
+};
+const KIND_PH = { photo: 'หมวดหมู่ของรูปชุดนี้ (เช่น คู่รัก)', charm: 'หมวดหมู่ (เว้นว่าง = ชาร์มอื่นๆ) เช่น สัญลักษณ์', dangle: 'หมวดหมู่ (เว้นว่าง = ตัวห้อย)' };
+function setAdmKind(k){
+  admKind = k;
+  document.querySelectorAll('#admKinds .tab').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  $('#admKindHelp').innerHTML = KIND_HELP[k]; $('#admCat').placeholder = KIND_PH[k];
+  $('#admPick').textContent = k === 'photo' ? '🖼 เลือกรูป (หลายรูปได้)' : k === 'charm' ? '⭐ เลือกรูปชาร์ม (หลายรูปได้)' : '🎀 เลือกรูปตัวห้อย (หลายรูปได้)';
+}
+document.querySelectorAll('#admKinds .tab').forEach(b => b.onclick = () => setAdmKind(b.dataset.k));
+setAdmKind('photo');
+
+function fullRect(src){ return { x: 0, y: 0, w: src.width, h: src.height }; }
+function charmRect(src){
+  const W = src.width, H = src.height;
+  let w = W, h = W * 0.9; if (h > H){ h = H; w = H / 0.9; }
+  return { x: (W - w) / 2, y: (H - h) / 2, w, h };
+}
+function newItem(kind, src, o){
+  const q = { kind, src, name: '', price: '', bg: o.bg !== false, tol: 40, inner: false, link: o.link || 'silver',
+              span: o.span === 2 ? 2 : 1, size: +o.size || 11, out: null };
+  q.rect = kind === 'charm' && !o.full ? charmRect(src) : fullRect(src);
+  q.out = processItem(q); return q;
+}
+/* ลบพื้นหลังสีเรียบ: หาสีพื้นจากขอบรูป แล้วไล่ลบจากขอบเข้าไป (หรือลบทุกจุดที่สีเดียวกัน) */
+function removeBg(c, tol, inner){
+  const W = c.width, H = c.height, g = c.getContext('2d', { willReadFrequently: true });
+  const im = g.getImageData(0, 0, W, H), d = im.data;
+  const rs = [], gs = [], bs = [];
+  const pushB = p => { if (d[p * 4 + 3] > 10){ rs.push(d[p * 4]); gs.push(d[p * 4 + 1]); bs.push(d[p * 4 + 2]); } };
+  for (let x = 0; x < W; x++){ pushB(x); pushB((H - 1) * W + x); }
+  for (let y = 0; y < H; y++){ pushB(y * W); pushB(y * W + W - 1); }
+  if (!rs.length) return;
+  const med = a => a.sort((p, q) => p - q)[a.length >> 1];
+  const br = med(rs), bgc = med(gs), bb = med(bs);
+  const dist = p => Math.hypot(d[p * 4] - br, d[p * 4 + 1] - bgc, d[p * 4 + 2] - bb);
+  const mask = new Uint8Array(W * H);
+  if (inner){ for (let p = 0; p < W * H; p++) if (dist(p) < tol) mask[p] = 1; }
+  else {
+    const st = [];
+    const seed = p => { if (!mask[p] && dist(p) < tol){ mask[p] = 1; st.push(p); } };
+    for (let x = 0; x < W; x++){ seed(x); seed((H - 1) * W + x); }
+    for (let y = 0; y < H; y++){ seed(y * W); seed(y * W + W - 1); }
+    while (st.length){
+      const p = st.pop(), x = p % W, y = (p / W) | 0;
+      if (x > 0) seed(p - 1); if (x < W - 1) seed(p + 1); if (y > 0) seed(p - W); if (y < H - 1) seed(p + W);
+    }
+  }
+  for (let p = 0; p < W * H; p++){
+    if (mask[p]){ d[p * 4 + 3] = 0; continue; }
+    const x = p % W, y = (p / W) | 0;
+    const nb = (x > 0 && mask[p - 1]) || (x < W - 1 && mask[p + 1]) || (y > 0 && mask[p - W]) || (y < H - 1 && mask[p + W]);
+    if (nb){   // ขอบนุ่ม + ล้างขอบขาวที่ติดมากับพื้นหลัง
+      const k = clamp((dist(p) - tol) / Math.max(8, tol), 0, 1), a = 0.2 + 0.8 * k;
+      d[p * 4] = clamp((d[p * 4] - br * (1 - a)) / a, 0, 255); d[p * 4 + 1] = clamp((d[p * 4 + 1] - bgc * (1 - a)) / a, 0, 255); d[p * 4 + 2] = clamp((d[p * 4 + 2] - bb * (1 - a)) / a, 0, 255);
+      d[p * 4 + 3] = Math.round(d[p * 4 + 3] * a);
+    }
+  }
+  g.putImageData(im, 0, 0);
+}
+function trimAlpha(c){
+  const W = c.width, H = c.height, d = c.getContext('2d').getImageData(0, 0, W, H).data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 24){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return c;
+  const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+  o.getContext('2d').drawImage(c, -x0, -y0); return o;
+}
+function processItem(q){
+  const r = q.rect; let W, H;
+  if (q.kind === 'charm'){ W = 300; H = 270; }
+  else { const k = Math.min(1, 380 / Math.max(r.w, r.h)); W = Math.max(1, Math.round(r.w * k)); H = Math.max(1, Math.round(r.h * k)); }
+  let c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  g.drawImage(q.src, r.x, r.y, r.w, r.h, 0, 0, W, H);
+  if (q.bg) removeBg(c, q.tol, q.inner);
+  if (q.kind === 'dangle') c = trimAlpha(c);
+  return c;
+}
+function encItem(q){
+  const c = q.out;
+  if (q.kind === 'charm' && !q.bg) return c.toDataURL('image/jpeg', 0.86);
+  const w = c.toDataURL('image/webp', 0.88);
+  return w.startsWith('data:image/webp') ? w : c.toDataURL('image/png');
+}
+function drawItemPreview(ctx, W, H, q){
+  ctx.clearRect(0, 0, W, H);
+  if (q.kind === 'charm'){ const w = Math.min(W * 0.9, H * 0.9 / 0.9); drawLink(ctx, { kind: 'charm', pic: q.out, link: q.link }, (W - w) / 2, (H - w * 0.9) / 2, w); }
+  else drawDangleScene(ctx, W, H, { img: q.out, span: q.span, size: q.size });
+}
+function queueItemCard(q, i){
+  const d = document.createElement('div'); d.className = 'adm-qi';
+  const c = document.createElement('canvas'); c.width = 300; c.height = q.kind === 'charm' ? 230 : 300;
+  drawItemPreview(c.getContext('2d'), c.width, c.height, q);
+  const edit = () => openItemEditor(q, renderQueue);
+  c.onclick = edit;
+  const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'ชื่อ (ไม่ใส่ก็ได้)'; inp.value = q.name;
+  inp.oninput = () => q.name = inp.value;
+  const pr = document.createElement('input'); pr.type = 'number'; pr.inputMode = 'numeric'; pr.min = 0; pr.placeholder = 'ราคา ฿ (ไม่ใส่ก็ได้)'; pr.value = q.price;
+  pr.oninput = () => q.price = pr.value;
+  const r = document.createElement('div'); r.className = 'row'; r.style.gap = '6px';
+  const eb = document.createElement('button'); eb.className = 'btn sm'; eb.textContent = '✏️ ครอป/แก้ไข'; eb.onclick = edit;
+  const xb = document.createElement('button'); xb.className = 'btn dark sm'; xb.textContent = '✕'; xb.setAttribute('aria-label', 'เอาออก');
+  xb.onclick = () => { admQueue.splice(i, 1); renderQueue(); };
+  r.append(eb, xb); d.append(c, inp, pr, r); return d;
+}
+
+/* ----- หน้าต่างแก้ไขชาร์ม ----- */
+let ED = null;
+const edc = $('#edCanvas'), edg = edc.getContext('2d'), edp = $('#edPrev'), edpg = edp.getContext('2d');
+Object.entries(METALS).forEach(([k, m]) => { const o = document.createElement('option'); o.value = k; o.textContent = m.name; $('#edLink').appendChild(o); });
+function openItemEditor(q, done){
+  ED = { q: { ...q, rect: { ...q.rect } }, orig: q, done };
+  const k = q.kind;
+  $('#edTitle').textContent = k === 'charm' ? '⭐ ครอปชาร์ม' : '🎀 ครอปตัวห้อย';
+  $('#edHelp').innerHTML = k === 'charm'
+    ? 'ลากกรอบให้พอดีกับ <b>ตัวข้อต่อ 1 ชิ้น</b> (ลากมุมเพื่อย่อ-ขยาย ลากกลางกรอบเพื่อย้าย) • ดูผลด้านขวา'
+    : 'ลากกรอบครอป <b>เฉพาะตัวห้อย</b> (ไม่ต้องรวมข้อต่อ/ห่วงบนข้อต่อ ระบบใส่ห่วงให้เอง) • ดูผลด้านขวา';
+  $('#edDangle').hidden = k !== 'dangle';
+  $('#edLink').parentElement.hidden = k === 'dangle';
+  edLayout(); edSync(); $('#itemModal').classList.add('open');
+}
+function edLayout(){
+  const s = ED.q.src, maxW = 760, maxH = 760, k = Math.min(maxW / s.width, maxH / s.height);
+  edc.width = Math.round(s.width * k); edc.height = Math.round(s.height * k); ED.k = k;
+}
+function edSync(){
+  const q = ED.q;
+  $('#edBg').checked = q.bg; $('#edTol').value = q.tol; $('#edInner').checked = q.inner; $('#edLink').value = q.link;
+  $('#edTolRow').hidden = $('#edInnerRow').hidden = !q.bg;
+  document.querySelectorAll('#edDangle [data-span]').forEach(b => b.classList.toggle('on', +b.dataset.span === q.span));
+  const sz = $('#edSize'); sz.min = 4; sz.max = 30; sz.value = q.size; sz.hidden = q.span === 2;
+  $('#edSizeV').textContent = q.span === 2 ? 'ปรับให้อัตโนมัติ (ห่วงซ้าย-ขวาตรงกับ 2 ข้อ)' : `ยาว ${(+q.size).toFixed(1)} มม.`;
+  edDraw(); edProcess();
+}
+function edDraw(){
+  const q = ED.q, k = ED.k, r = q.rect;
+  edg.clearRect(0, 0, edc.width, edc.height);
+  edg.drawImage(q.src, 0, 0, edc.width, edc.height);
+  edg.save(); edg.fillStyle = 'rgba(0,0,0,.55)';
+  edg.beginPath(); edg.rect(0, 0, edc.width, edc.height); edg.rect(r.x * k, r.y * k, r.w * k, r.h * k); edg.fill('evenodd');
+  edg.strokeStyle = '#72f04c'; edg.lineWidth = 3; edg.setLineDash([10, 6]); edg.strokeRect(r.x * k, r.y * k, r.w * k, r.h * k); edg.setLineDash([]);
+  edg.fillStyle = '#72f04c';
+  [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].forEach(([x, y]) => { edg.beginPath(); edg.arc(x * k, y * k, 11, 0, Math.PI * 2); edg.fill(); });
+  edg.restore();
+}
+let edT = 0;
+function edProcess(){
+  clearTimeout(edT);
+  edT = setTimeout(() => { const q = ED.q; q.out = processItem(q); drawItemPreview(edpg, edp.width, edp.height, q); }, 60);
+}
+let edDrag = null;
+const edPt = e => { const b = edc.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * edc.width / ED.k, y: (e.clientY - b.top) / b.height * edc.height / ED.k }; };
+edc.addEventListener('pointerdown', e => {
+  if (!ED) return; e.preventDefault(); edc.setPointerCapture(e.pointerId);
+  const p = edPt(e), r = ED.q.rect, hit = 26 / ED.k * (edc.width / edc.getBoundingClientRect().width);
+  const cs = [[r.x, r.y, 'nw'], [r.x + r.w, r.y, 'ne'], [r.x, r.y + r.h, 'sw'], [r.x + r.w, r.y + r.h, 'se']];
+  const c = cs.find(([x, y]) => Math.hypot(p.x - x, p.y - y) < hit);
+  if (c) edDrag = { mode: c[2], r0: { ...r } };
+  else if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) edDrag = { mode: 'move', p0: p, r0: { ...r } };
+  else { edDrag = { mode: 'se', r0: { x: p.x, y: p.y, w: 1, h: 1 } }; Object.assign(r, edDrag.r0); }
+});
+edc.addEventListener('pointermove', e => {
+  if (!edDrag || !ED) return;
+  const q = ED.q, S = q.src, p = edPt(e), r0 = edDrag.r0, r = q.rect, lock = q.kind === 'charm' ? 0.9 : 0;
+  if (edDrag.mode === 'move'){
+    r.x = clamp(r0.x + p.x - edDrag.p0.x, 0, S.width - r0.w); r.y = clamp(r0.y + p.y - edDrag.p0.y, 0, S.height - r0.h);
+  } else {
+    const m = edDrag.mode, ax = m.includes('w') ? r0.x + r0.w : r0.x, ay = m.includes('n') ? r0.y + r0.h : r0.y;   // มุมที่ยึดไว้
+    const px = clamp(p.x, 0, S.width), py = clamp(p.y, 0, S.height);
+    let w = Math.max(12, Math.abs(px - ax)), h = Math.max(12, Math.abs(py - ay));
+    if (lock){ h = w * lock; const maxH = m.includes('n') ? ay : S.height - ay; if (h > maxH){ h = maxH; w = h / lock; } const maxW = m.includes('w') ? ax : S.width - ax; if (w > maxW){ w = maxW; h = w * lock; } }
+    r.w = w; r.h = h; r.x = m.includes('w') ? ax - w : ax; r.y = m.includes('n') ? ay - h : ay;
+  }
+  edDraw(); edProcess();
+});
+['pointerup', 'pointercancel'].forEach(ev => edc.addEventListener(ev, () => { edDrag = null; }));
+$('#edAll').onclick = () => { const q = ED.q; q.rect = q.kind === 'charm' ? charmRect(q.src) : fullRect(q.src); edDraw(); edProcess(); };
+$('#edRot').onclick = () => {
+  const q = ED.q, s = q.src, c = document.createElement('canvas'); c.width = s.height; c.height = s.width;
+  const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(s, 0, 0);
+  q.src = c; q.rect = q.kind === 'charm' ? charmRect(c) : fullRect(c); edLayout(); edDraw(); edProcess();
+};
+$('#edBg').onchange = e => { ED.q.bg = e.target.checked; edSync(); };
+$('#edTol').oninput = e => { ED.q.tol = +e.target.value; edProcess(); };
+$('#edInner').onchange = e => { ED.q.inner = e.target.checked; edProcess(); };
+$('#edLink').onchange = e => { ED.q.link = e.target.value; edProcess(); };
+document.querySelectorAll('#edDangle [data-span]').forEach(b => b.onclick = () => { const q = ED.q; q.span = +b.dataset.span; edSync(); });
+$('#edSize').oninput = e => { ED.q.size = +e.target.value; $('#edSizeV').textContent = `ยาว ${ED.q.size.toFixed(1)} มม.`; edProcess(); };
+$('#edCancel').onclick = () => { $('#itemModal').classList.remove('open'); ED = null; };
+$('#edDone').onclick = () => {
+  const q = ED.q; clearTimeout(edT); q.out = processItem(q);
+  Object.assign(ED.orig, q); const cb = ED.done, o = ED.orig; ED = null;
+  $('#itemModal').classList.remove('open'); if (cb) cb(o);
+};
+
+$('#admQClear').onclick = () => { if (confirm('ล้างรูปที่ยังไม่ได้เพิ่มทั้งหมด?')){ admQueue = []; renderQueue(); } };
+$('#admLogin').onclick = () => {
+  if ($('#admPass').value === CONFIG.adminPasscode){ sessionStorage.setItem('mc_admin', '1'); showAdmin(); }
+  else toast('รหัสผ่านไม่ถูกต้อง');
+};
+$('#admPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#admLogin').click(); });
+function showAdmin(){ const ok = sessionStorage.getItem('mc_admin') === '1'; $('#admLock').hidden = ok; $('#admMain').hidden = !ok; if (ok){ nfRender(); ghRender(); } }
+$('#admAdd').onclick = async () => {
+  const cat = $('#admCat').value.trim();
+  if (!admQueue.length){ toast('กรุณาเลือกรูปก่อน'); return; }
+  const base = Date.now().toString(36), n = admQueue.length;
+  admQueue.forEach((q, i) => {
+    const id = `t-${base}-${i}`, name = (q.name || '').trim();
+    if (q.kind === 'photo'){ adminList.push({ id, name, cat, src: cropToTemplate(q) }); return; }
+    const t = { id, name, cat: cat || KIND_CAT[q.kind], kind: q.kind, src: encItem(q), link: q.link, price: +q.price || 0 };
+    if (q.kind === 'dangle'){ t.span = q.span; t.size = q.size; }
+    adminList.push(t);
+  });
+  admQueue = []; renderQueue();
+  saveDraft(); renderAdmin(); toast(`เพิ่มแล้ว ${n} เทมเพลต ✅ อย่าลืมกด 💾 บันทึกเทมเพลต`);
+};
+/* ----- เชื่อม Netlify (ใช้ Netlify API อัป templates.json ขึ้นเว็บโดยตรง) ----- */
+const NF_API = 'https://api.netlify.com/api/v1', NF_KEY = 'mc_nf_token', NF_SITE = 'mc_nf_site';
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} };
+async function nf(path, opt = {}, token){
+  const r = await fetch(NF_API + path, { ...opt, headers: { Authorization: 'Bearer ' + (token || lsGet(NF_KEY)), ...(opt.headers || {}) } });
+  if (!r.ok){ const t = await r.text().catch(() => ''); const e = new Error(r.status + ' ' + t.slice(0, 160)); e.status = r.status; throw e; }
+  return (r.headers.get('content-type') || '').includes('json') ? r.json() : r.text();
+}
+async function sha1hex(bytes){
+  const h = await crypto.subtle.digest('SHA-1', bytes);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function nfRender(){
+  const on = !!(lsGet(NF_KEY) && lsGet(NF_SITE));
+  $('#nfSetup').hidden = on; $('#nfDone').hidden = !on;
+  $('#nfState').innerHTML = on ? `<span style="color:var(--neon)">✅ เชื่อมแล้ว (${lsGet(NF_SITE + '_name') || location.hostname})</span>` : '— ยังไม่ได้เชื่อม';
+  $('#admDownload').textContent = on ? '💾 บันทึกขึ้นเว็บ' : '💾 บันทึกเทมเพลต';
+  $('#admSaveHelp').innerHTML = on
+    ? 'กดแล้วเทมเพลตจะขึ้นหน้าเว็บให้ลูกค้าเห็นภายในไม่กี่วินาที ✨'
+    : 'ยังไม่ได้เชื่อม Netlify: กดแล้วจะได้ไฟล์ <b>templates.json</b> ต้องนำไปอัปขึ้น Netlify เอง • <b>เชื่อมด้านล่างครั้งเดียวจะสะดวกกว่า</b>';
+}
+$('#nfConnect').onclick = async () => {
+  const token = $('#nfToken').value.trim();
+  if (!token){ toast('กรุณาวางรหัสก่อน'); return; }
+  if (!/netlify\.app$/i.test(location.hostname) && !confirm('หน้านี้ไม่ได้เปิดจากลิงก์ .netlify.app — ถ้าใช้โดเมนของร้านเองกด OK เพื่อลองต่อ')) return;
+  $('#nfConnect').disabled = true; $('#nfState').textContent = '— กำลังตรวจสอบ…';
+  try {
+    const site = await nf('/sites/' + encodeURIComponent(location.hostname), {}, token);
+    lsSet(NF_KEY, token); lsSet(NF_SITE, site.id); lsSet(NF_SITE + '_name', site.name || location.hostname);
+    $('#nfToken').value = ''; toast('เชื่อมกับ Netlify สำเร็จ ✅');
+  } catch(e){
+    const msg = e.status === 401 ? 'รหัสไม่ถูกต้อง หรือหมดอายุ' : e.status === 404 ? 'หาเว็บนี้ในบัญชี Netlify ไม่เจอ (ต้องเปิดหน้านี้จากลิงก์เว็บจริงของร้าน และใช้บัญชีเดียวกับที่สร้างเว็บ)' : 'เชื่อมไม่สำเร็จ (' + e.message + ')';
+    alert(msg); nfRender();
+  } finally { $('#nfConnect').disabled = false; nfRender(); }
+};
+$('#nfDisconnect').onclick = () => { if (confirm('ยกเลิกการเชื่อม Netlify บนเครื่องนี้?')){ lsSet(NF_KEY, ''); lsSet(NF_SITE, ''); nfRender(); if (typeof ghRender === 'function') ghRender(); } };
+/* อัปไฟล์ที่เปลี่ยน (เช่น templates.json หรือ index.html) ขึ้นเว็บ โดยไฟล์อื่นบนเว็บยังอยู่ครบ */
+async function nfDeploy(changes, st){
+  const site = lsGet(NF_SITE);
+  st('<span class="spin"></span>กำลังเตรียมอัปขึ้นเว็บ…');
+  const files = await nf(`/sites/${site}/files`);
+  const map = {}; (files || []).forEach(f => { if (f.sha) map[f.path] = f.sha; });
+  const shas = {};
+  for (const [path, bytes] of Object.entries(changes)){ shas[path] = await sha1hex(bytes); map[path] = shas[path]; }
+  if (!map['/index.html']) throw new Error('ไม่พบ index.html บนเว็บ');
+  const dep = await nf(`/sites/${site}/deploys`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: map }) });
+  for (const [path, bytes] of Object.entries(changes)){
+    if (!(dep.required || []).includes(shas[path])) continue;
+    st(`<span class="spin"></span>กำลังอัปโหลด ${path.slice(1)}…`);
+    await nf(`/deploys/${dep.id}/files${path}`, { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes });
+  }
+  for (let i = 0; i < 40; i++){
+    const d = await nf(`/deploys/${dep.id}`);
+    if (d.state === 'ready') return d;
+    if (d.state === 'error') throw new Error(d.error_message || 'deploy error');
+    st(`<span class="spin"></span>กำลังเผยแพร่ขึ้นเว็บ… (${d.state})`);
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  return dep;
+}
+const nfPublish = json => nfDeploy({ '/templates.json': new TextEncoder().encode(json) }, t => $('#admPubStatus').innerHTML = t);
+/* อัปเดตตัวเว็บ (index.html ใหม่) จากในหน้านี้ — เทมเพลตบนเว็บไม่หาย */
+$('#nfSitePick').onclick = () => $('#nfSiteFile').click();
+$('#nfSiteFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const st = t => $('#nfSiteStatus').innerHTML = t;
+  const text = await f.text();
+  if (!/<html/i.test(text) || !text.includes('id="admin"') || !text.includes('nfDeploy')){
+    alert('ไฟล์นี้ไม่ใช่ index.html ของเว็บ Memo Charm (หรือเป็นเวอร์ชันเก่าที่ไม่มีหน้าแอดมิน) — ยกเลิกเพื่อป้องกันเว็บเสีย'); return;
+  }
+  if (!confirm(`อัปเดตตัวเว็บเป็นไฟล์ "${f.name}" ?\nเทมเพลตทั้งหมดบนเว็บจะยังอยู่ครบ`)) return;
+  try {
+    await nfDeploy({ '/index.html': new TextEncoder().encode(text) }, st);
+    st('<span style="color:var(--neon)">✅ อัปเดตตัวเว็บแล้ว กำลังโหลดหน้าใหม่…</span>');
+    setTimeout(() => location.reload(), 1500);
+  } catch(err){ st(`<span style="color:#ff8a8a">❌ อัปเดตไม่สำเร็จ: ${err.status === 401 ? 'รหัสเชื่อมต่อหมดอายุ' : err.message}</span>`); }
+};
+/* =========================================================
+   GitHub (เว็บบน GitHub Pages) : รูปเทมเพลตเก็บเป็นไฟล์แยกในโฟลเดอร์ t/
+   templates.json เก็บแค่รายการ (เล็ก) → รองรับหลายร้อยรูป และบันทึกได้ไม่จำกัด
+   ========================================================= */
+const GH_API = 'https://api.github.com', GH_KEY = 'mc_gh_token', GH_REPO = 'mc_gh_repo';
+const IS_NF = /netlify\.app$/i.test(location.hostname), IS_GH = /github\.io$/i.test(location.hostname);
+const ghReady = () => !!(lsGet(GH_KEY) && lsGet(GH_REPO));
+const nfReady = () => !!(lsGet(NF_KEY) && lsGet(NF_SITE));
+function ghGuessRepo(){
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i); if (!m) return '';
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return m[1] + '/' + (seg && !/\.html?$/i.test(seg) ? seg : m[1] + '.github.io');
+}
+async function gh(path, opt = {}, token){
+  for (let tries = 0; ; tries++){
+    const r = await fetch(GH_API + path, { ...opt, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer ' + (token || lsGet(GH_KEY)), ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (r.ok) return r.status === 204 ? null : r.json();
+    const t = await r.text().catch(() => '');
+    /* โดนจำกัดความถี่ชั่วคราว → รอแล้วลองใหม่ */
+    if ((r.status === 403 || r.status === 429) && /rate limit|abuse|secondary/i.test(t) && tries < 15){
+      const wait = (+r.headers.get('retry-after') || Math.min(300, 60 * (tries + 1))) * 1000;
+      if (opt.onWait) opt.onWait(wait); await new Promise(res => setTimeout(res, wait)); continue;
+    }
+    const e = new Error(r.status + ' ' + t.slice(0, 160)); e.status = r.status; throw e;
+  }
+}
+const b64utf8 = str => { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+/* รวมทุกไฟล์เป็น commit เดียว: files = [{path, b64}|{path, text}], dels = [path] */
+async function ghCommit(files, dels, msg, st){
+  const repo = lsGet(GH_REPO);
+  const info = await gh(`/repos/${repo}`), br = info.default_branch;
+  const ref = await gh(`/repos/${repo}/git/ref/heads/${br}`), head = ref.object.sha;
+  const commit = await gh(`/repos/${repo}/git/commits/${head}`);
+  const tree = [];
+  let n = 0;
+  for (const f of files){
+    if (f.b64 !== undefined){
+      n++; st(`<span class="spin"></span>กำลังอัปรูป ${n}/${files.filter(x => x.b64 !== undefined).length}…`);
+      const b = await gh(`/repos/${repo}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: f.b64, encoding: 'base64' }),
+        onWait: w => st(`<span class="spin"></span>GitHub ขอให้รอสักครู่ (${Math.round(w / 1000)} วิ) แล้วจะอัปต่อเอง…`) });
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: b.sha });
+    } else tree.push({ path: f.path, mode: '100644', type: 'blob', content: f.text });
+  }
+  dels.forEach(path => tree.push({ path, mode: '100644', type: 'blob', sha: null }));
+  st('<span class="spin"></span>กำลังบันทึกขึ้นเว็บ…');
+  const nt = await gh(`/repos/${repo}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+  const nc = await gh(`/repos/${repo}/git/commits`, { method: 'POST', body: JSON.stringify({ message: msg, tree: nt.sha, parents: [head] }) });
+  await gh(`/repos/${repo}/git/refs/heads/${br}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+  return nc.sha;
+}
+async function ghTreePaths(){
+  const repo = lsGet(GH_REPO), info = await gh(`/repos/${repo}`);
+  const t = await gh(`/repos/${repo}/git/trees/${info.default_branch}?recursive=1`);
+  return (t.tree || []).filter(x => x.type === 'blob').map(x => x.path);
+}
+async function ghPublish(list, st){
+  st('<span class="spin"></span>กำลังเตรียมบันทึก…');
+  const paths = await ghTreePaths(), out = list.map(t => ({ ...t })), files = [];
+  const stamp = Date.now().toString(36);
+  out.forEach((t, i) => {
+    if (!String(t.src).startsWith('data:')) return;
+    const c = t.src.indexOf(','), mime = t.src.slice(5, t.src.indexOf(';')), ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1] || 'img';
+    const path = `t/${String(t.id).replace(/[^\w-]/g, '')}-${stamp}${i.toString(36)}.${ext}`;
+    files.push({ path, b64: t.src.slice(c + 1) }); t.src = path;
+  });
+  const json = JSON.stringify(out);
+  files.push({ path: 'templates.json', text: json });
+  if (!paths.includes('.nojekyll')) files.push({ path: '.nojekyll', text: '' });
+  const refd = new Set(out.map(t => t.src));
+  const dels = paths.filter(p => p.startsWith('t/') && !refd.has(p));
+  await ghCommit(files, dels, `เทมเพลต ${out.length} รายการ`, st);
+  /* รอ GitHub Pages เผยแพร่ (ปกติไม่ถึง 1–2 นาที) */
+  for (let i = 0; i < 60; i++){
+    st(`<span class="spin"></span>กำลังเผยแพร่ขึ้นเว็บ… (ปกติไม่เกิน 1–2 นาที)`);
+    await new Promise(r => setTimeout(r, i ? 4000 : 1500));
+    try { const r = await fetch('templates.json?v=' + Date.now(), { cache: 'no-store' }); if (r.ok && (await r.text()) === json) return { out, live: true }; } catch(e){}
+  }
+  return { out, live: false };
+}
+function ghRender(){
+  const on = ghReady();
+  $('#ghSetup').hidden = on; $('#ghDone').hidden = !on;
+  $('#ghState').innerHTML = on ? `<span style="color:var(--neon)">✅ เชื่อมแล้ว (${esc(lsGet(GH_REPO))})</span>` : '— ยังไม่ได้เชื่อม';
+  if (!$('#ghRepo').value) $('#ghRepo').value = lsGet(GH_REPO) || ghGuessRepo();
+  /* เว็บบน Netlify ใช้การ์ด Netlify / เว็บอื่น (GitHub Pages) ใช้การ์ด GitHub */
+  const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  $('#ghCard').hidden = IS_NF && !ghReady();
+  $('#nfCard').hidden = !(IS_NF || local || nfReady());
+  if (on){
+    $('#admDownload').textContent = '💾 บันทึกขึ้นเว็บ';
+    $('#admSaveHelp').innerHTML = 'กดแล้วเทมเพลตจะขึ้นหน้าเว็บภายใน 1–2 นาที ✨ กดได้ไม่จำกัดจำนวนครั้ง';
+  }
+}
+$('#ghConnect').onclick = async () => {
+  const token = $('#ghToken').value.trim(), repo = $('#ghRepo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/, '').replace(/\/+$/, '');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)){ toast('ใส่ชื่อในรูปแบบ ชื่อผู้ใช้/ชื่อโปรเจกต์'); return; }
+  if (!token){ toast('กรุณาวางรหัสก่อน'); return; }
+  $('#ghConnect').disabled = true; $('#ghState').textContent = '— กำลังตรวจสอบ…';
+  try {
+    const info = await gh(`/repos/${repo}`, {}, token);
+    if (info.permissions && !info.permissions.push) throw Object.assign(new Error('no push'), { status: 4031 });
+    lsSet(GH_KEY, token); lsSet(GH_REPO, info.full_name);
+    $('#ghToken').value = ''; toast('เชื่อมกับ GitHub สำเร็จ ✅');
+  } catch(e){
+    alert(e.status === 401 ? 'รหัสไม่ถูกต้อง หรือหมดอายุ' : e.status === 404 ? 'หาโปรเจกต์นี้ไม่เจอ — เช็กชื่อ หรือรหัสยังไม่ได้ให้สิทธิ์โปรเจกต์นี้' : e.status === 4031 || e.status === 403 ? 'รหัสนี้ไม่มีสิทธิ์แก้ไข — ตอนสร้างรหัสต้องตั้ง Contents เป็น Read and write' : 'เชื่อมไม่สำเร็จ (' + e.message + ')');
+  } finally { $('#ghConnect').disabled = false; ghRender(); nfRender(); ghRender(); }
+};
+$('#ghDisconnect').onclick = () => { if (confirm('ยกเลิกการเชื่อม GitHub บนเครื่องนี้?')){ lsSet(GH_KEY, ''); nfRender(); ghRender(); } };
+$('#ghSitePick').onclick = () => $('#ghSiteFile').click();
+$('#ghSiteFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const st = t => $('#ghSiteStatus').innerHTML = t, text = await f.text();
+  if (!/<html/i.test(text) || !text.includes('id="admin"') || !text.includes('ghCommit')){ alert('ไฟล์นี้ไม่ใช่ index.html ของเว็บ Memo Charm (หรือเป็นเวอร์ชันเก่า) — ยกเลิกเพื่อป้องกันเว็บเสีย'); return; }
+  if (!confirm(`อัปเดตตัวเว็บเป็นไฟล์ "${f.name}" ?\nเทมเพลตทั้งหมดบนเว็บจะยังอยู่ครบ`)) return;
+  try {
+    await ghCommit([{ path: 'index.html', text }], [], 'อัปเดตตัวเว็บ', st);
+    st('<span style="color:var(--neon)">✅ อัปเดตแล้ว — รอประมาณ 1–2 นาที แล้วรีเฟรชหน้า</span>');
+  } catch(err){ st(`<span style="color:#ff8a8a">❌ อัปเดตไม่สำเร็จ: ${err.status === 401 ? 'รหัสหมดอายุ' : esc(err.message)}</span>`); }
+};
+$('#ghDl').onclick = () => downloadTemplates();
+
+function downloadTemplates(){
+  const blob = new Blob([JSON.stringify(adminList)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'templates.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+$('#nfDl').onclick = downloadTemplates;
+$('#admDownload').onclick = async () => {
+  if (admQueue.length) $('#admAdd').click();   // ลืมกด "เพิ่มทั้งหมด" → เพิ่มให้อัตโนมัติก่อนบันทึก
+  if (!adminList.length && !fileTemplates.length){ toast('ยังไม่มีเทมเพลต — เลือกรูปแล้วกด “+ เพิ่มทั้งหมด” ก่อน'); return; }
+  if (ghReady()){
+    if (!adminList.length && !confirm('ไม่มีเทมเพลตในรายการ — ต้องการลบเทมเพลตทั้งหมดออกจากหน้าเว็บใช่ไหม?')) return;
+    const btn = $('#admDownload'), st = t => $('#admPubStatus').innerHTML = t; btn.disabled = true;
+    try {
+      try {
+        const r = await fetch('templates.json?v=' + Date.now(), { cache: 'no-store' });
+        if (r.ok){
+          const live = await r.json(), have = new Set(adminList.map(t => t.id)), del = new Set(admDeleted);
+          const miss = (Array.isArray(live) ? live : []).filter(t => t && t.id && t.src && !have.has(t.id) && !del.has(t.id));
+          if (miss.length){ adminList.push(...miss); renderAdmin(); toast(`รวมเทมเพลตที่อยู่บนเว็บแล้ว ${miss.length} อันกลับเข้ามา`); }
+        }
+      } catch(e){}
+      const res = await ghPublish(adminList, st);
+      adminList = res.out; fileTemplates = adminList.map(t => ({ ...t })); renderTemplates();
+      saveDraft(false); renderAdmin();
+      st(res.live ? '<span style="color:var(--neon)">✅ ขึ้นเว็บแล้ว! ลูกค้าเห็นเทมเพลตใหม่แล้ว</span>' : '<span style="color:var(--neon)">✅ บันทึกแล้ว — หน้าเว็บกำลังอัปเดต อีกสักครู่ลูกค้าจะเห็น</span>');
+      toast('บันทึกขึ้นเว็บแล้ว ✅');
+    } catch(e){
+      console.error(e);
+      const why = e.status === 401 ? 'รหัสหมดอายุหรือถูกลบ — กดยกเลิกการเชื่อมแล้วเชื่อมใหม่' : e.status === 403 || e.status === 404 ? 'รหัสไม่มีสิทธิ์แก้ไขโปรเจกต์นี้' : esc(e.message || 'ไม่ทราบสาเหตุ');
+      st(`<span style="color:#ff8a8a">❌ บันทึกไม่สำเร็จ: ${why}</span><br><span class="sub">เทมเพลตยังเก็บอยู่ในเครื่องนี้ ไม่หาย ลองกดใหม่อีกครั้งได้</span>`);
+    } finally { btn.disabled = false; }
+    return;
+  }
+  if (lsGet(NF_KEY) && lsGet(NF_SITE)){
+    if (!adminList.length && !confirm('ไม่มีเทมเพลตในรายการ — ต้องการลบเทมเพลตทั้งหมดออกจากหน้าเว็บใช่ไหม?')) return;
+    const btn = $('#admDownload'); btn.disabled = true;
+    try {
+      /* กันพลาด: ดึงรายการล่าสุดจากเว็บ ถ้ามีเทมเพลตที่ไม่อยู่ในรายการนี้ (และไม่ได้กดลบเอง) จะรวมเข้ามาก่อน */
+      try {
+        const r = await fetch('templates.json?v=' + Date.now(), { cache: 'no-store' });
+        if (r.ok){
+          const live = await r.json(), have = new Set(adminList.map(t => t.id)), del = new Set(admDeleted);
+          const miss = (Array.isArray(live) ? live : []).filter(t => t && t.id && t.src && !have.has(t.id) && !del.has(t.id));
+          if (miss.length){ adminList.push(...miss); renderAdmin(); toast(`รวมเทมเพลตที่อยู่บนเว็บแล้ว ${miss.length} อันกลับเข้ามา`); }
+        }
+      } catch(e){}
+      await nfPublish(JSON.stringify(adminList));
+      fileTemplates = adminList.map(t => ({ ...t })); renderTemplates();
+      saveDraft(false); renderAdmin();
+      $('#admPubStatus').innerHTML = '<span style="color:var(--neon)">✅ ขึ้นเว็บแล้ว! ลูกค้าเห็นเทมเพลตใหม่แล้ว</span>';
+      toast('บันทึกขึ้นเว็บแล้ว ✅');
+    } catch(e){
+      console.error(e);
+      const why = e.status === 401 ? 'รหัสเชื่อมต่อหมดอายุหรือถูกลบ — กดยกเลิกการเชื่อมแล้วเชื่อมใหม่' : (e.message || 'ไม่ทราบสาเหตุ');
+      $('#admPubStatus').innerHTML = `<span style="color:#ff8a8a">❌ อัปขึ้นเว็บไม่สำเร็จ: ${why}</span><br><span class="sub">ระบบจะดาวน์โหลด templates.json ให้แทน (เทมเพลตยังเก็บอยู่ในเครื่องนี้ ไม่หาย)</span>`;
+      downloadTemplates();
+    } finally { btn.disabled = false; }
+    return;
+  }
+  const blob = new Blob([JSON.stringify(adminList)], { type: 'application/json' });
+  let ok = false;
+  /* มือถือ: เปิดเมนูแชร์ → "บันทึกไปยังไฟล์" */
+  try {
+    const f = new File([blob], 'templates.json', { type: 'application/json' });
+    if (/iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f] }); ok = true; }
+  } catch(e){ if (e && e.name === 'AbortError') return; }
+  if (!ok){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'templates.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  renderAdmin();
+  toast('บันทึก templates.json แล้ว ✅ นำไปไว้คู่กับ index.html แล้วอัปขึ้น Netlify');
+};
+$('#admImportBtn').onclick = () => $('#admImport').click();
+$('#admImport').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (!Array.isArray(j)) throw 0;
+    adminList = j.filter(t => t && t.id && t.src); saveDraft(); renderAdmin(); toast('นำเข้าแล้ว');
+  } catch(err){ toast('ไฟล์ไม่ถูกต้อง'); }
+};
+function checkHash(){
+  const on = location.hash === '#admin';
+  $('#admin').hidden = !on;
+  if (on){ showAdmin(); $('#admin').scrollIntoView(); }
+}
+window.addEventListener('hashchange', checkHash);
+
+/* ---------- เริ่มต้น ---------- */
+ROOT.style.setProperty('--slot', linkW + 'px'); $('#zoomR').value = linkW;
+render(); renderTemplates(); checkHash(); loadTemplatesFile(); setup3D();
+</script>
+</body>
+</html>
