@@ -2375,24 +2375,37 @@ async function ghCommit(files, dels, msg, st){
 async function ghTreePaths(){
   const repo = lsGet(GH_REPO), info = await gh(`/repos/${repo}`);
   const t = await gh(`/repos/${repo}/git/trees/${info.default_branch}?recursive=1`);
-  return (t.tree || []).filter(x => x.type === 'blob').map(x => x.path);
+  return (t.tree || []).filter(x => x.type === 'blob');
 }
-async function ghPublish(list, st){
+/* รหัสไฟล์แบบเดียวกับที่ GitHub ใช้ → รู้ได้ว่ารูปนี้มีบนเว็บอยู่แล้วหรือยัง (ไม่ต้องอัปซ้ำ) */
+async function gitBlobSha(b64){
+  const bin = atob(b64), n = bin.length, head = new TextEncoder().encode(`blob ${n}\0`);
+  const buf = new Uint8Array(head.length + n); buf.set(head);
+  for (let i = 0; i < n; i++) buf[head.length + i] = bin.charCodeAt(i);
+  return sha1hex(buf);
+}
+async function ghPublish(list, st, onCommitted){
   st('<span class="spin"></span>กำลังเตรียมบันทึก…');
-  const paths = await ghTreePaths(), out = list.map(t => ({ ...t })), files = [];
+  const entries = await ghTreePaths(), paths = entries.map(x => x.path), out = list.map(t => ({ ...t })), files = [];
+  const bySha = new Map(entries.filter(x => x.path.startsWith('t/')).map(x => [x.sha, x.path]));
   const stamp = Date.now().toString(36);
-  out.forEach((t, i) => {
-    if (!String(t.src).startsWith('data:')) return;
-    const c = t.src.indexOf(','), mime = t.src.slice(5, t.src.indexOf(';')), ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1] || 'img';
+  let i = 0, reused = 0;
+  for (const t of out){
+    i++;
+    if (!String(t.src).startsWith('data:')) continue;
+    const c = t.src.indexOf(','), mime = t.src.slice(5, t.src.indexOf(';')), ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1] || 'img', b64 = t.src.slice(c + 1);
+    const have = bySha.get(await gitBlobSha(b64));
+    if (have){ t.src = have; reused++; continue; }          // รูปนี้อยู่บนเว็บแล้ว ไม่ต้องอัปซ้ำ
     const path = `t/${String(t.id).replace(/[^\w-]/g, '')}-${stamp}${i.toString(36)}.${ext}`;
-    files.push({ path, b64: t.src.slice(c + 1) }); t.src = path;
-  });
+    files.push({ path, b64 }); t.src = path;
+  }
   const json = JSON.stringify(out);
   files.push({ path: 'templates.json', text: json });
   if (!paths.includes('.nojekyll')) files.push({ path: '.nojekyll', text: '' });
   const refd = new Set(out.map(t => t.src));
   const dels = paths.filter(p => p.startsWith('t/') && !refd.has(p));
   await ghCommit(files, dels, `เทมเพลต ${out.length} รายการ`, st);
+  if (onCommitted) onCommitted(out);   // จำทันทีว่ารูปไหนขึ้นเว็บแล้ว (แม้จะปิดหน้าระหว่างรอเผยแพร่)
   /* รอ GitHub Pages เผยแพร่ (ปกติไม่ถึง 1–2 นาที) */
   for (let i = 0; i < 60; i++){
     st(`<span class="spin"></span>กำลังเผยแพร่ขึ้นเว็บ… (ปกติไม่เกิน 1–2 นาที)`);
@@ -2464,9 +2477,8 @@ $('#admDownload').onclick = async () => {
           if (miss.length){ adminList.push(...miss); renderAdmin(); toast(`รวมเทมเพลตที่อยู่บนเว็บแล้ว ${miss.length} อันกลับเข้ามา`); }
         }
       } catch(e){}
-      const res = await ghPublish(adminList, st);
-      adminList = res.out; fileTemplates = adminList.map(t => ({ ...t })); renderTemplates();
-      saveDraft(false); renderAdmin();
+      const res = await ghPublish(adminList, st, out => { adminList = out; saveDraft(false); renderAdmin(); });
+      fileTemplates = adminList.map(t => ({ ...t })); renderTemplates();
       st(res.live ? '<span style="color:var(--neon)">✅ ขึ้นเว็บแล้ว! ลูกค้าเห็นเทมเพลตใหม่แล้ว</span>' : '<span style="color:var(--neon)">✅ บันทึกแล้ว — หน้าเว็บกำลังอัปเดต อีกสักครู่ลูกค้าจะเห็น</span>');
       toast('บันทึกขึ้นเว็บแล้ว ✅');
     } catch(e){
